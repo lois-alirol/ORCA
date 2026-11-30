@@ -1,9 +1,9 @@
 const express = require("express");
 const db = require("../../db");
-const {dishesTable} = require("../../db/schema");
+const {dishesTable, usersTable} = require("../../db/schema");
 const router = express.Router();
 
-router.get("/dishes",async (req, res) => {
+router.get("/",async (req, res) => {
 
     const dishes = await db.select().from(dishesTable);
     res.render("Dishes/dishes", {
@@ -11,11 +11,11 @@ router.get("/dishes",async (req, res) => {
     });
 })
 
-router.get("/dishes/add", async(req,res) => {
+router.get("/add", async(req,res) => {
     res.render("Dishes/addDishes")
 })
 
-router.post("/dishes/add", async(req,res) => {
+router.post("/add", async(req,res) => {
     const { name , description, price} = req.body;
 
     await db.insert(dishesTable).values({
@@ -25,4 +25,6 @@ router.post("/dishes/add", async(req,res) => {
     })
 
     res.redirect("/dishes");
-})
+});
+
+module.exports = router;

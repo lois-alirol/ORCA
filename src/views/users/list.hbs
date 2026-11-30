@@ -1,0 +1,44 @@
+<h1>Utilisateurs : </h1>
+<a href="users/add">Ajouter</a>
+<ul>
+    {{#each users}}
+        <li>
+            <p>{{name}}</p> <p>{{email}}</p><p>{{role}}</p>
+            <button class="delete-user" data-user="{{id}}">Delete</button>
+        </li>
+    {{/each}}
+</ul>
+
+<dialog id="confirm-dialog">
+    <form method="dialog">
+        <h3>Confirm Deletion</h3>
+        <p>Are you sure you want to delete your account? This cannot be undone.</p>
+        <menu>
+            <button value="cancel">Cancel</button>
+            <button value="confirm">Yes, Delete</button>
+        </menu>
+    </form>
+</dialog>
+
+<script>
+    const deleteUserButtons = document.querySelectorAll('.delete-user');
+    const confirmDialog = document.getElementById('confirm-dialog');
+
+    deleteUserButtons.forEach(deleteUserButton => {
+        deleteUserButton.addEventListener("click", (e) => {
+            confirmDialog.dataset.user = deleteUserButton.dataset.user;
+            confirmDialog.showModal();
+        })
+    })
+
+    confirmDialog.addEventListener('close', (e) => {
+        const userId = confirmDialog.dataset.user;
+
+        if (confirmDialog.returnValue === "confirm" && userId && !isNaN(userId)) {
+            fetch(`/users/${userId}/delete`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+            });
+        }
+    })
+</script>

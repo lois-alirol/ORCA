@@ -1,11 +1,17 @@
 <h1>Ajouter un nouveau plat</h1>
 
 <form action="/dishes/add" method="post">
-    <label>Name</label>
-    <input type="text" name = "name" required>
-    <label>Description</label>
-    <input type="text" name = "description" required>
-    <label>Price</label>
-    <input type="number" name = "price">
+    <label>
+        Name
+        <input type="text" name = "name" required>
+    </label>
+    <label>
+        Description
+        <input type="text" name = "description" required>
+    </label>
+    <label>
+        Price
+        <input type="number" name = "price">
+    </label>
     <input type="submit" id = "submit" value="Add" required>
 </form>

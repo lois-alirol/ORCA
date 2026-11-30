@@ -1,0 +1,51 @@
+<h1>Créer un utilisateur</h1>
+
+<form id="add-user" action="/users/add" method="post">
+    <p class="error {{# if error }}hidden{{/if}}" id="error-field">
+        {{#if error}}
+            {{ error }}
+        {{/if}}
+    </p>
+    <label>
+        Nom
+        <input type="text" name = "name" required>
+    </label>
+    <label>
+        Email
+        <input type="email" name = "email" required>
+    </label>
+    <label>
+        Mot de passe
+        <input id="password" type="password" name = "password">
+    </label>
+    <label>
+        Confirmer le mot de passe
+        <input id="password-confirm" type="password" name = "password">
+    </label>
+
+    <label>
+        Role
+        <select name="role" required>
+            <option value="admin">Administrateur</option>
+            <option value="user">Utilisateur</option>
+        </select>
+    </label>
+    <button type="submit">Créer</button>
+</form>
+
+<script defer>
+    const passwordField = document.getElementById("password");
+    const passwordConfirmField = document.getElementById("password-confirm");
+
+    const errorField = document.getElementById("error-field");
+
+    const addUserForm = document.getElementById("add-user");
+    addUserForm.addEventListener("submit", (e) => {
+        errorField.textContent = "";
+
+        if (passwordField.value !== passwordConfirmField.value) {
+            e.preventDefault()
+            errorField.textContent = "Les mots de passes ne correspondent pas"
+        }
+    })
+</script>

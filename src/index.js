@@ -34,6 +34,8 @@ app.get("/", isAuthenticated, (req, res) => {
 })
 
 app.use("/auth", require("./controllers/auth"));
+app.use("/users", require("./controllers/users"));
+app.use("/dishes", require("./controllers/dishes"));
 
 app.listen(PORT, () => {
     console.log(`Server started on port ${PORT}`);
