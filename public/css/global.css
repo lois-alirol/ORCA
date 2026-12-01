@@ -1,0 +1,53 @@
+:root{
+    --dark-color: #bc6c25;
+    --dark-color-2: #283618;
+    --main-color: #fefae0;
+    --light-color-1: #dda15e;
+    --light-color-2: #606c38;
+
+    --lighter-color-2: #99b440;
+
+    --spacing-1: 4em;
+}
+
+@font-face {
+    font-family: "OpenSans";
+    src: url(../fonts/OpenSans.ttf);
+}
+
+footer, header {
+    color: var(--lighter-color-2);
+}
+
+p, h1, h2, h3 {
+    color: var(--dark-color-2);
+}
+/* 
+a > header{
+    background-color: var(--dark-color-2);
+    padding: var(--spacing-1);
+} */
+
+header{
+    background-color: var(--light-color-2);
+    height: var(--spacing-1);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body{
+    margin: 0;
+    background-color: var(--main-color);
+    font-family: "OpenSans";
+}
+
+footer {
+    background-color: var(--light-color-2);
+    height: var(--spacing-1);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

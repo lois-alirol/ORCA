@@ -28,8 +28,9 @@ app.use(session({
 }));
 
 app.use(passport.authenticate('session'));
-
+app.use(express.static("public"));
 app.get("/", isAuthenticated, (req, res) => {
+    require("./controllers/dishes");
     res.render("index");
 })
 
@@ -37,6 +38,8 @@ app.use("/auth", require("./controllers/auth"));
 app.use("/users", require("./controllers/users"));
 app.use("/dishes", require("./controllers/dishes"));
 app.use("/allergens", require("./controllers/allergens"));
+
+
 
 app.listen(PORT, () => {
     console.log(`Server started on port ${PORT}`);
