@@ -1,5 +1,6 @@
 const express = require("express");
 const db = require("../../db");
+const { eq } = require("drizzle-orm");
 const {dishesTable, usersTable} = require("../../db/schema");
 const router = express.Router();
 
@@ -26,5 +27,14 @@ router.post("/add", async(req,res) => {
 
     res.redirect("/dishes");
 });
+
+router.post("/delete/:id", async (req, res) => {
+    const id = Number(req.params.id);
+
+    await db.delete(dishesTable).where(eq(dishesTable.id, id));
+
+    res.redirect("/dishes");
+});
+
 
 module.exports = router;
