@@ -1,8 +1,26 @@
 const express = require("express");
 const db = require("../../db");
 const { eq } = require("drizzle-orm");
-const {dishesTable} = require("../../db/schema");
+const multer = require("multer");
+const path = require("path");
 const router = express.Router();
+
+const {dishesTable, dishImagesTable} = require("../../db/schema");
+const upload = multer({
+    limits: {
+        fileSize: 10000000 // 10MB files max
+    },
+    fileFilter: (req, file, cb) => {
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+
+        if (allowedTypes.includes(file.mimetype)) {
+            cb(null, true);
+        } else {
+            cb(new Error("Only image files are allowed!"));
+        }
+    },
+    dest: path.join(__dirname, "..", "..", "public", "uploads")
+});
 
 router.get("/",async (req, res) => {
 
@@ -26,6 +44,50 @@ router.post("/add", async(req,res) => {
     })
 
     res.redirect("/dishes");
+});
+
+router.get("/:id", async (req, res) => {
+    const dishId = req.params.id;
+    const dishData = await db.select()
+        .from(dishesTable)
+        .where(eq(dishId, dishesTable.id))
+
+    const dishImages = await db.select()
+        .from(dishImagesTable)
+        .where(eq(dishImagesTable.dishId, Number(dishId)))
+
+    const dish = dishData[0];
+    console.log(dish);
+
+    res.render("dishes/dishDetail", {
+        dishId: dishId,
+        dish: dish,
+        dishImages: dishImages
+    });
+})
+
+router.post("/:id/images/upload", upload.single("image"), async (req, res) => {
+    const fileName = req.file?.filename ?? null;
+    const dishId = req.params.id;
+
+    if (!req.file || !fileName) {
+        res.render("dishes/dishDetail", {
+            dishId: dishId,
+            error: "Le transfer de fichier a échoué. Réessayez plus tard!"
+        });
+        return;
+    }
+
+    const filePath = "/uploads/" + fileName;
+
+    await db.insert(dishImagesTable).values({
+        dishId: dishId,
+        filePath: filePath
+    });
+
+    res.render("dishes/dishDetail", {
+        dishId: dishId
+    });
 });
 
 router.post("/delete/:id", async (req, res) => {

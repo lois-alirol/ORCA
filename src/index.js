@@ -5,11 +5,11 @@ const app = express();
 const PORT = process.env.APP_PORT || 3008;
 
 const hbs = require("hbs");
-const path = require('path');
-const session = require("express-session");
 const passport = require('passport');
-const isAuthenticated = require("./middlewares/auth");
+const path = require('path');
 
+const session = require("express-session");
+const isAuthenticated = require("./middlewares/auth");
 const SQLiteStore = require('connect-sqlite3')(session);
 
 app.set("view engine", "hbs");
