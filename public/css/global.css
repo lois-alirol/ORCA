@@ -1,0 +1,135 @@
+:root{
+    --red-color: #ee574c;
+    --red-color-2: #552622;
+
+    --dark-color-2: #283618;
+    --main-color: #fefae0;
+    --main-color-2: #ebe6cd;
+    --light-color-1: #dda15e;
+    --light-color-2: #606c38;
+
+    --lighter-color-2: #99b440;
+
+    --spacing-1: 4em;
+    --spacing-2: 0.5em;
+    --spacing-3: 1em;
+
+    --radius: 10px;
+}
+
+@font-face {
+    font-family: "OpenSans";
+    src: url(../css/fonts/OpenSans.ttf);
+}
+
+header{
+    background-color: var(--light-color-2);
+    height: var(--spacing-1);
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body{
+    margin: 0;
+    background-color: var(--main-color);
+    font-family: "OpenSans";
+}
+
+footer {
+    background-color: var(--light-color-2);
+    height: var(--spacing-1);
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: absolute;
+    bottom: 0;
+}
+
+footer, header {
+    color: var(--lighter-color-2);
+}
+
+p, h1, h2, h3 {
+    color: var(--dark-color-2);
+}
+
+/*STYLE DE BOUTON 1*/
+a {
+    color: var(--lighter-color-2);
+    font-weight: 600;
+}
+
+a:hover {
+    color: var(--light-color-2);
+}
+
+/*STYLE DE BOUTON 2*/
+a.btn-style-2 {
+    background-color: var(--dark-color-2);
+    padding: var(--spacing-2);
+    border-radius: var(--radius);
+    text-decoration: none;
+}
+
+a.btn-style-2:hover {
+    color: var(--dark-color-2);
+    background-color: var(--lighter-color-2);
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#content{
+    padding: var(--spacing-2);
+    width: 70%;
+}
+
+/*AFFICHAGE DES LISTES*/
+
+.box{
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.element{
+    border-radius: var(--radius);
+    background-color: var(--main-color-2);
+    padding: var(--spacing-2);
+}
+
+button {
+    background-color: var(--red-color);
+    color: var(--red-color-2);
+    padding: var(--spacing-2);
+    border-radius: var(--radius);
+    border: none;
+    font-size: medium;
+}
+
+.element > h3, .element > form{
+    margin: 0;
+}
+
+hr{
+    color: var(--lighter-color-2);
+}
+
+/*DETAILS*/
+
+::selection {
+  background: #bdc95769;
+}
+
+::-moz-selection {
+  background: #bdc95769;
+}

@@ -5,19 +5,23 @@ const app = express();
 const PORT = process.env.APP_PORT || 3008;
 
 const hbs = require("hbs");
-const path = require('path');
-const session = require("express-session");
 const passport = require('passport');
-const isAuthenticated = require("./middlewares/auth");
+const path = require('path');
 
+const session = require("express-session");
+const isAuthenticated = require("./middlewares/auth");
 const SQLiteStore = require('connect-sqlite3')(session);
 
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "views"));
 hbs.registerPartials(path.join(__dirname, "views", "partials"));
 
+// middleware pour que express puisse récuperer les body des requêtes
+// de type post
 app.use(express.urlencoded({ extended: true }));
+// middleware pour exposer les fichiers statiques
 app.use(express.static("public"));
+
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -25,8 +29,13 @@ app.use(session({
     store: new SQLiteStore({ db: 'sessions.db', dir: path.join(__dirname, "..", "db") })
 }));
 
+
 app.use(passport.authenticate('session'));
 
+// le deuxieme argument des fonctions app.<method> est un middleware spécifique
+// a cette route (donc les requêtes avec comme deuxieme arg "isAuthenticated" vont
+// toutes passer par la fonction qui va verifier si l'utilisateur est connecté,
+// sinon il va être renvoyé a la page de connexion
 app.get("/", isAuthenticated, (req, res) => {
     res.render("index");
 })
@@ -36,7 +45,7 @@ app.use("/users", require("./controllers/users"));
 app.use("/dishes", require("./controllers/dishes"));
 app.use("/menus",require("./controllers/menus"));
 app.use("/categories",require("./controllers/categories"));
-
+app.use("/allergens", require("./controllers/allergens"));
 
 app.listen(PORT, () => {
     console.log(`Server started on port ${PORT}`);
