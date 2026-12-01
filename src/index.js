@@ -16,8 +16,12 @@ app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "views"));
 hbs.registerPartials(path.join(__dirname, "views", "partials"));
 
+// middleware pour que express puisse récuperer les body des requêtes
+// de type post
 app.use(express.urlencoded({ extended: true }));
+// middleware pour exposer les fichiers statiques
 app.use(express.static("public"));
+
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -25,8 +29,13 @@ app.use(session({
     store: new SQLiteStore({ db: 'sessions.db', dir: path.join(__dirname, "..", "db") })
 }));
 
+
 app.use(passport.authenticate('session'));
 
+// le deuxieme argument des fonctions app.<method> est un middleware spécifique
+// a cette route (donc les requêtes avec comme deuxieme arg "isAuthenticated" vont
+// toutes passer par la fonction qui va verifier si l'utilisateur est connecté,
+// sinon il va être renvoyé a la page de connexion
 app.get("/", isAuthenticated, (req, res) => {
     res.render("index");
 })
