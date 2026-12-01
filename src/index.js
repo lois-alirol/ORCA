@@ -35,6 +35,7 @@ app.use("/auth", require("./controllers/auth"));
 app.use("/users", require("./controllers/users"));
 app.use("/dishes", require("./controllers/dishes"));
 app.use("/menus",require("./controllers/menus"));
+app.use("/categories",require("./controllers/categories"));
 
 
 app.listen(PORT, () => {
