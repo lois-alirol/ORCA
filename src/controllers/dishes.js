@@ -1,7 +1,7 @@
 const express = require("express");
 const db = require("../../db");
 const { eq } = require("drizzle-orm");
-const {dishesTable, usersTable} = require("../../db/schema");
+const {dishesTable} = require("../../db/schema");
 const router = express.Router();
 
 router.get("/",async (req, res) => {

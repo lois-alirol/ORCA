@@ -1,8 +1,6 @@
 const express = require("express");
 const db = require("../db");
 
-const { dishesTable } = require("../db/schema");
-
 const app = express();
 const PORT = process.env.APP_PORT || 3008;
 
@@ -36,6 +34,8 @@ app.get("/", isAuthenticated, (req, res) => {
 app.use("/auth", require("./controllers/auth"));
 app.use("/users", require("./controllers/users"));
 app.use("/dishes", require("./controllers/dishes"));
+app.use("/menus",require("./controllers/menus"));
+
 
 app.listen(PORT, () => {
     console.log(`Server started on port ${PORT}`);

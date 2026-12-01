@@ -1,0 +1,15 @@
+<h1>Menus : </h1>
+<a href="menus/add">Ajouter</a>
+<ul>
+    {{#each menus}}
+        <li>
+            <a href="/menus/details/{{id}}">
+                <h3>{{name}}</h3>
+            </a>
+            <p>{{description}}</p>
+            <form action="/menus/delete/{{id}}" method="POST">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+    {{/each}}
+</ul>

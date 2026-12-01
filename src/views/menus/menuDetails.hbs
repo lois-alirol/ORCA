@@ -1,0 +1,9 @@
+<h1>{{menu.name}}</h1>
+
+<p>{{menu.description}}</p>
+
+<h2>Les plats :</h2>
+
+{{#each dishes}}
+    <a href="/dishes">{{this.dishes.name}}</a>
+{{/each}}
