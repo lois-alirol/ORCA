@@ -24,7 +24,6 @@ Plat & Catégorie (voir plus si temps nécessaire)
 
 TBD
 
-
 ## Mis en avant sur la page d'accueil :
 
 - Plat du jour
