@@ -62,8 +62,6 @@ const dishImagesTable = sqliteTable(
             .notNull()
             .references(() => dishesTable.id, { onDelete: "cascade" }),
         filePath: text("file_path").notNull(),
-        altText: text("alt_text"),
-        position: integer("position").notNull().default(0),
     },
     (table) => [
         unique("dish_images_dish_file_unique").on(table.dishId, table.filePath),

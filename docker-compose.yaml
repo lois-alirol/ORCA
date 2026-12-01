@@ -1,0 +1,13 @@
+services:
+  # nom du service
+  app:
+    # va chercher le fichier d'instruction pour construire l'image (=le fichier Dockerfile)
+    build: .
+    container_name: orca
+    ports:
+      # port de la machine : port du conteneur
+      - "3008:3008"
+    # rend accessible le fichier d'environnement en vraie variable
+    # d'environnement dans le conteneur
+    env_file:
+      - .env

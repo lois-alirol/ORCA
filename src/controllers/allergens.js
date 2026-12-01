@@ -6,7 +6,7 @@ const router = express.Router();
 router.get("/",async (req, res) => {
 
     const allergens = await db.select().from(allergensTable);
-    res.render("Allergens/allergens", {
+    res.render("allergens/allergens", {
         allergens,
     });
 })

@@ -25,13 +25,13 @@ const upload = multer({
 router.get("/",async (req, res) => {
 
     const dishes = await db.select().from(dishesTable);
-    res.render("Dishes/dishes", {
+    res.render("dishes/dishes", {
         dishes,
     });
 })
 
 router.get("/add", async(req,res) => {
-    res.render("Dishes/addDishes")
+    res.render("dishes/addDishes")
 })
 
 router.post("/add", async(req,res) => {
@@ -50,14 +50,13 @@ router.get("/:id", async (req, res) => {
     const dishId = req.params.id;
     const dishData = await db.select()
         .from(dishesTable)
-        .where(eq(dishId, dishesTable.id))
+        .where(eq(dishesTable.id, dishId))
 
     const dishImages = await db.select()
         .from(dishImagesTable)
-        .where(eq(dishImagesTable.dishId, Number(dishId)))
+        .where(eq(dishImagesTable.dishId, dishId))
 
     const dish = dishData[0];
-    console.log(dish);
 
     res.render("dishes/dishDetail", {
         dishId: dishId,

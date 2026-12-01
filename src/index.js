@@ -47,6 +47,6 @@ app.use("/menus",require("./controllers/menus"));
 app.use("/categories",require("./controllers/categories"));
 app.use("/allergens", require("./controllers/allergens"));
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server started on port ${PORT}`);
 })
