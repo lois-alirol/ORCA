@@ -2,6 +2,7 @@
     --dark-color: #bc6c25;
     --dark-color-2: #283618;
     --main-color: #fefae0;
+    --main-color-2: #ebe6cd;
     --light-color-1: #dda15e;
     --light-color-2: #606c38;
 
@@ -21,6 +22,7 @@
 header{
     background-color: var(--light-color-2);
     height: var(--spacing-1);
+    width: 100%;
 
     display: flex;
     align-items: center;
@@ -76,3 +78,14 @@ a.btn-style-2:hover {
     background-color: var(--lighter-color-2);
 }
 
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#content{
+    padding: var(--spacing-2);
+    width: 70%;
+    background-color: var(--main-color-2);
+}
