@@ -123,3 +123,13 @@ button {
 hr{
     color: var(--lighter-color-2);
 }
+
+/*DETAILS*/
+
+::selection {
+  background: #bdc95769;
+}
+
+::-moz-selection {
+  background: #bdc95769;
+}
