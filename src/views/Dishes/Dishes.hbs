@@ -1,14 +1,17 @@
-<h1>Dishes : </h1>
-<a href="dishes/add">Ajouter</a>
-<ul>
+<h1>Plats</h1>
+<hr></hr>
+
+<div class="box">
+    <a href="dishes/add">Ajouter</a>
+
     {{#each dishes}}
-        <li>
+        <div class="element">
             <h3>{{name}}</h3>
             <p>{{description}}</p>
             <p>{{price}}</p>
             <form action="/dishes/delete/{{id}}" method="POST">
-                <button type="submit">Delete</button>
+                <button type="submit">Supprimer</button>
             </form>
-        </li>
+        </div>
     {{/each}}
-</ul>
+</div>

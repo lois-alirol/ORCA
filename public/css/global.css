@@ -1,5 +1,7 @@
 :root{
-    --dark-color: #bc6c25;
+    --red-color: #ee574c;
+    --red-color-2: #552622;
+
     --dark-color-2: #283618;
     --main-color: #fefae0;
     --main-color-2: #ebe6cd;
@@ -10,6 +12,7 @@
 
     --spacing-1: 4em;
     --spacing-2: 0.5em;
+    --spacing-3: 1em;
 
     --radius: 10px;
 }
@@ -71,6 +74,7 @@ a.btn-style-2 {
     background-color: var(--dark-color-2);
     padding: var(--spacing-2);
     border-radius: var(--radius);
+    text-decoration: none;
 }
 
 a.btn-style-2:hover {
@@ -87,5 +91,35 @@ body{
 #content{
     padding: var(--spacing-2);
     width: 70%;
+}
+
+/*AFFICHAGE DES LISTES*/
+
+.box{
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.element{
+    border-radius: var(--radius);
     background-color: var(--main-color-2);
+    padding: var(--spacing-2);
+}
+
+button {
+    background-color: var(--red-color);
+    color: var(--red-color-2);
+    padding: var(--spacing-2);
+    border-radius: var(--radius);
+    border: none;
+    font-size: medium;
+}
+
+.element > h3, .element > form{
+    margin: 0;
+}
+
+hr{
+    color: var(--lighter-color-2);
 }
