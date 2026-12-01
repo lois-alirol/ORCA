@@ -36,7 +36,7 @@ app.use("/users", require("./controllers/users"));
 app.use("/dishes", require("./controllers/dishes"));
 app.use("/menus",require("./controllers/menus"));
 app.use("/categories",require("./controllers/categories"));
-
+app.use("/allergens", require("./controllers/allergens"));
 
 app.listen(PORT, () => {
     console.log(`Server started on port ${PORT}`);
