@@ -1,6 +1,7 @@
 <h1>Créer un utilisateur</h1>
+<hr></hr>
 
-<form id="add-user" action="/users/add" method="post">
+<form id="add-user" action="/users/add" method="post" class="visible-form">
     <p class="error {{# if error }}hidden{{/if}}" id="error-field">
         {{#if error}}
             {{ error }}

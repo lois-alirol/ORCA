@@ -4,7 +4,7 @@
 
     --dark-color-2: #283618;
     --main-color: #fefae0;
-    --main-color-2: #ebe6cd;
+    --main-color-2: #F7F2DC;
     --light-color-1: #dda15e;
     --light-color-2: #606c38;
 
@@ -32,23 +32,30 @@ header{
     justify-content: center;
 }
 
+html, body{
+    min-height: 100%;
+}
+
 body{
     margin: 0;
     background-color: var(--main-color);
     font-family: "OpenSans";
+
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 footer {
     background-color: var(--light-color-2);
-    height: var(--spacing-1);
+    min-height: var(--spacing-1);
     width: 100%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    position: absolute;
-    bottom: 0;
+    margin-top: auto;
 }
 
 footer, header {
@@ -70,16 +77,20 @@ a:hover {
 }
 
 /*STYLE DE BOUTON 2*/
-a.btn-style-2 {
+a.btn-style-2, #submit {
     background-color: var(--dark-color-2);
     padding: var(--spacing-2);
     border-radius: var(--radius);
     text-decoration: none;
+    border: none;
+    color: var(--lighter-color-2);
+    font-weight: 600;
 }
 
-a.btn-style-2:hover {
+a.btn-style-2:hover, #submit:hover {
     color: var(--dark-color-2);
     background-color: var(--lighter-color-2);
+    transition: all 200ms;
 }
 
 body{
@@ -91,6 +102,8 @@ body{
 #content{
     padding: var(--spacing-2);
     width: 70%;
+    flex: 1;
+    box-sizing: border-box;
 }
 
 /*AFFICHAGE DES LISTES*/
@@ -116,15 +129,48 @@ button {
     font-size: medium;
 }
 
+/*FORMULAIRES*/
+
+form.visible-form label {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+form.visible-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    border: 2px solid var(--light-color-2);
+    background-color: var(--main-color-2);
+    border-radius: var(--radius);
+    padding: var(--spacing-3);
+}
+
+input{
+    background-color: var(--main-color-2);
+    border-radius: var(--radius);
+    padding: var(--spacing-2);
+    border: 2px solid var(--light-color-2);
+    outline: none;
+    color: var(--dark-color-2);
+}
+
+/*DETAILS*/
+
 .element > h3, .element > form{
     margin: 0;
 }
 
 hr{
     color: var(--lighter-color-2);
+    margin-bottom: var(--spacing-3);
 }
 
-/*DETAILS*/
+h1{
+    margin-bottom: 0;
+}
 
 ::selection {
   background: #bdc95769;
