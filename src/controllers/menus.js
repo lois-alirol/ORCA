@@ -31,36 +31,39 @@ router.post("/add", async (req, res) => {
             ? [req.body.dishIds]
             : [];
 
-    await db.transaction(async (tx) => {
-        const [menu] = await tx.insert(menusTable).values({
-            name,
-            description,
-            createdAt,
-        }).returning({ id: menusTable.id });
+    const [menu] = await db.insert(menusTable).values({
+        name,
+        description,
+        createdAt,
+    }).returning({ id: menusTable.id });
 
-        const associations = [...new Set(dishIds
-            .map(Number)
-            .filter((dishId) => Number.isInteger(dishId)))]
-            .map((dishId) => ({
-                menuId: menu.id,
-                dishId,
-            }));
+    const associations = [...new Set(dishIds
+        .map(Number)
+        .filter((dishId) => Number.isInteger(dishId)))]
+        .map((dishId) => ({
+            menuId: menu.id,
+            dishId,
+        }));
 
-        if (associations.length > 0) {
-            await tx.insert(menuDishesTable).values(associations);
-        }
-    });
+    if (associations.length > 0) {
+        await db.insert(menuDishesTable).values(associations);
+    }
 
     res.redirect("/menus");
 });
 
-router.get("/details/:id",async(req,res) => {
+router.get("/details/:id", async (req, res) => {
     const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id < 1) {
+        return res.sendStatus(400);
+    }
 
-    const menu = await db.select()
+    const [menu] = await db.select()
         .from(menusTable)
         .where(eq(menusTable.id, id));
-
+    if (!menu) {
+        return res.sendStatus(404);
+    }
 
     const dishes = await db.select()
         .from(menuDishesTable)
@@ -70,15 +73,11 @@ router.get("/details/:id",async(req,res) => {
         )
         .where(eq(menuDishesTable.menuId, id));
 
-
-    res.render("menus/menuDetails",{
-        menu: menu[0],
-        dishes
+    res.render("menus/menuDetails", {
+        menu,
+        dishes,
     });
-
 });
-
-
 
 router.post("/delete/:id", async (req, res) => {
     const id = Number(req.params.id);
