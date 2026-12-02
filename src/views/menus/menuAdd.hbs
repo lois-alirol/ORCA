@@ -1,0 +1,33 @@
+<h1>Ajouter un nouveau menu</h1>
+<hr>
+
+<form class="visible-form" action="/menus/add" method="post">
+    <label>
+        Nom
+        <input type="text" name="name" required>
+    </label>
+
+    <label>
+        Description
+        <input type="text" name="description" required>
+    </label>
+
+    <label>
+        Date de création
+        <input type="date" name="createdAt" required>
+    </label>
+
+    <fieldset>
+        <legend>Plats à ajouter à la carte</legend>
+        {{#each dishes}}
+            <label>
+                <input type="checkbox" name="dishIds" value="{{id}}">
+                {{name}}
+            </label>
+        {{else}}
+            <p>Aucun plat disponible.</p>
+        {{/each}}
+    </fieldset>
+
+    <input type="submit" id="submit" value="Ajouter">
+</form>

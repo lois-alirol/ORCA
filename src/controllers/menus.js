@@ -14,6 +14,46 @@ router.get("/",async (req, res) => {
     
 });
 
+router.get("/add", async (req, res) => {
+    const dishes = await db.select().from(dishesTable);
+
+    res.render("menus/menuAdd", {
+        dishes,
+    });
+});
+
+router.post("/add", async (req, res) => {
+    const { name, description, createdAt } = req.body;
+
+    const dishIds = Array.isArray(req.body.dishIds)
+        ? req.body.dishIds
+        : req.body.dishIds
+            ? [req.body.dishIds]
+            : [];
+
+    await db.transaction(async (tx) => {
+        const [menu] = await tx.insert(menusTable).values({
+            name,
+            description,
+            createdAt,
+        }).returning({ id: menusTable.id });
+
+        const associations = [...new Set(dishIds
+            .map(Number)
+            .filter((dishId) => Number.isInteger(dishId)))]
+            .map((dishId) => ({
+                menuId: menu.id,
+                dishId,
+            }));
+
+        if (associations.length > 0) {
+            await tx.insert(menuDishesTable).values(associations);
+        }
+    });
+
+    res.redirect("/menus");
+});
+
 router.get("/details/:id",async(req,res) => {
     const id = Number(req.params.id);
 
@@ -37,6 +77,8 @@ router.get("/details/:id",async(req,res) => {
     });
 
 });
+
+
 
 router.post("/delete/:id", async (req, res) => {
     const id = Number(req.params.id);
