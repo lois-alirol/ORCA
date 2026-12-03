@@ -27,8 +27,12 @@
                 </td>
 
                 <td class="cell">
+
                     <form action="/dishes/delete/{{id}}" method="POST">
                         <button type="submit">Supprimer</button>
+                    </form>
+                    <form action="/dishes/edit/{{id}}" method="GET">
+                        <button type="submit">Modifier</button>
                     </form>
                 </td>
             </tr>

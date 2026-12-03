@@ -1,0 +1,18 @@
+<h1>Modifier le plat</h1>
+<hr></hr>
+
+<form class="visible-form" action="/dishes/edit/{{dish.id}}" method="post">
+    <label>
+        Name 
+        <input type="text" name = "name" value="{{dish.name}}" required>
+    </label>
+    <label>
+        Description
+        <input type="text" name = "description" value="{{dish.description}}" required>
+    </label>
+    <label>
+        Price
+        <input type="number" name = "price" value="{{dish.priceCents}}">
+    </label>
+    <input type="submit" id = "submit" value="Modifier" required>
+</form>

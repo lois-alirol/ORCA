@@ -5,7 +5,7 @@ const multer = require("multer");
 const path = require("path");
 const router = express.Router();
 
-const {dishesTable, dishImagesTable} = require("../../db/schema");
+const {dishesTable, dishImagesTable, dishAllergensTable,allergensTable} = require("../../db/schema");
 const upload = multer({
     limits: {
         fileSize: 10000000 // 10MB files max
@@ -62,10 +62,20 @@ router.get("/:id", async (req, res) => {
 
     const dish = dishData[0];
 
+    const allergenes = await db.select()
+        .from(dishAllergensTable)
+        .innerJoin(
+            allergensTable,
+            eq(dishAllergensTable.allergenId, allergensTable.id)
+        )
+        .where(eq(dishAllergensTable.dishId, dishId));
+
+
     res.render("dishes/dishDetail", {
         dishId: dishId,
         dish: dish,
-        dishImages: dishImages
+        dishImages: dishImages,
+        allergenes: allergenes
     });
 })
 
@@ -101,5 +111,27 @@ router.post("/delete/:id", async (req, res) => {
     res.redirect("/dishes");
 });
 
+router.get("/edit/:id", async (req, res) => {
+    const id = Number(req.params.id);
+
+    const dish = await db.select().from(dishesTable).where(eq(dishesTable.id, id));
+
+    res.render("dishes/editDishes", {
+        dish: dish[0]
+    });
+});
+
+router.post("/edit/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    const { name, description, price } = req.body;
+
+    await db.update(dishesTable).set({
+        name: name,
+        description: description,
+        priceCents: price
+    }).where(eq(dishesTable.id, id));
+
+    res.redirect("/dishes");
+});
 
 module.exports = router;

@@ -1,9 +1,7 @@
 
-<div id="content">
 
-    <div class="element">
-        <h3>Ajouter une image</h3>
-        <form class="visible-form"
+    <h3>Ajouter une image</h3>
+    <form class="visible-form"
               action="/dishes/{{dishId}}/images/upload"
               method="POST"
               enctype="multipart/form-data">
@@ -15,11 +13,9 @@
                 + Ajouter l'image
             </button>
         </form>
-    </div>
 
     <br>
 
-    <div class="element">
         <h1>{{dish.name}}</h1>
         <hr>
         <h3>Description</h3>
@@ -29,11 +25,15 @@
         <p>
             {{dish.priceCents}} €
         </p>
-    </div>
+        <hr>
+        <h3>Allergènes</h3>
+        {{#each allergenes}}
+            <a href="/allergens">{{this.allergens.name}}</a>
+        {{/each}}
 
     <br>
 
-    <div class="element">
+
         <h2>Galerie du plat</h2>
         <hr>
         {{#if dishImages.length}}
@@ -52,5 +52,5 @@
         {{else}}
             <p>Aucune image disponible pour ce plat.</p>
         {{/if}}
-    </div>
-</div>
+
+
