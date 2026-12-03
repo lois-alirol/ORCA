@@ -5,7 +5,7 @@ const multer = require("multer");
 const path = require("path");
 const router = express.Router();
 
-const {dishesTable, dishImagesTable, dishAllergensTable,allergensTable} = require("../../db/schema");
+const { dishesTable, dishImagesTable, dishAllergensTable, allergensTable } = require("../../db/schema");
 const upload = multer({
     limits: {
         fileSize: 10000000 // 10MB files max
@@ -22,7 +22,7 @@ const upload = multer({
     dest: path.join(__dirname, "..", "..", "public", "uploads")
 });
 
-router.get("/",async (req, res) => {
+router.get("/", async (req, res) => {
     const dishes = await db.select().from(dishesTable);
 
     const dishesImages = await db.select()
@@ -34,7 +34,7 @@ router.get("/",async (req, res) => {
     });
 })
 
-router.get("/add", async(req,res) => {
+router.get("/add", async (req, res) => {
 
     const allergenes = await db.select().from(allergensTable);
 
@@ -45,14 +45,14 @@ router.get("/add", async(req,res) => {
     )
 })
 
-router.post("/add", async(req,res) => {
-    const { name , description, price} = req.body;
+router.post("/add", async (req, res) => {
+    const { name, description, price } = req.body;
     const allergenIds = Array.isArray(req.body.allergenIds)
         ? req.body.allergenIds
         : req.body.allergenIds
             ? [req.body.allergenIds]
             : [];
-    
+
 
     const insertedDishes = await db.insert(dishesTable).values({
         name: name,
@@ -138,8 +138,20 @@ router.get("/edit/:id", async (req, res) => {
 
     const dish = await db.select().from(dishesTable).where(eq(dishesTable.id, id));
 
+    const allAllergenes = await db.select().from(allergensTable);
+
+    const dishAllergenes = await db.select()
+        .from(dishAllergensTable)
+        .innerJoin(
+            allergensTable,
+            eq(dishAllergensTable.allergenId, allergensTable.id)
+        )
+        .where(eq(dishAllergensTable.dishId, id));
+
     res.render("dishes/editDishes", {
-        dish: dish[0]
+        dish: dish[0],
+        allergenes: allAllergenes,
+        dishAllergenes: dishAllergenes
     });
 
 });
