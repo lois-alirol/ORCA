@@ -15,7 +15,7 @@ router.get("/", async (req, res) => {
 router.get("/:category", async (req, res) => {
     const category = req.params.category
 
-    const categoryType = await db.select({name : dishesTable.name})
+    const categoryType = await db.select({name : dishesTable.name, id : dishesTable.id})
     .from(dishesTable)
     .innerJoin(dishCategoriesTable, eq(dishesTable.id, dishCategoriesTable.dishId))
     .innerJoin(categoriesTable, eq(dishCategoriesTable.categoryId, categoriesTable.id))

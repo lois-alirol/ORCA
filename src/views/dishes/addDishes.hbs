@@ -14,5 +14,23 @@
         Price
         <input type="number" name = "price">
     </label>
+
+    <label>
+        <input type="checkbox" name="showcased" value="true">
+        Mettre en avant sur la page d'accueil
+    </label>
+
+    <fieldset>
+        <legend>Allergènes</legend>
+        {{#each allergenes}}
+            <label>
+                <input type="checkbox" name="allergenIds" value="{{id}}">
+                {{name}}
+            </label>
+        {{else}}
+            <p>Aucun allergène disponible.</p>
+        {{/each}}
+    </fieldset>
+
     <input type="submit" id = "submit" value="Add" required>
 </form>

@@ -1,17 +1,17 @@
 const express = require("express");
 const db = require("../../db");
 const { eq } = require("drizzle-orm");
-const {menusTable, menuDishesTable, dishesTable} = require("../../db/schema");
+const { menusTable, menuDishesTable, dishesTable } = require("../../db/schema");
 const router = express.Router();
 
-router.get("/",async (req, res) => {
+router.get("/", async (req, res) => {
 
     const menus = await db.select().from(menusTable);
 
     res.render("menus/menus", {
         menus
     });
-    
+
 });
 
 router.get("/add", async (req, res) => {
@@ -23,7 +23,7 @@ router.get("/add", async (req, res) => {
 });
 
 router.post("/add", async (req, res) => {
-    const { name, description, createdAt } = req.body;
+    const { name, description, createdAt, showcased } = req.body;
 
     const dishIds = Array.isArray(req.body.dishIds)
         ? req.body.dishIds
@@ -31,22 +31,20 @@ router.post("/add", async (req, res) => {
             ? [req.body.dishIds]
             : [];
 
-    const [menu] = await db.insert(menusTable).values({
+    const insertedMenus = await db.insert(menusTable).values({
         name,
         description,
         createdAt,
-    }).returning({ id: menusTable.id });
+        showcased: showcased === "true",
+    }).returning();
 
-    const associations = [...new Set(dishIds
-        .map(Number)
-        .filter((dishId) => Number.isInteger(dishId)))]
-        .map((dishId) => ({
-            menuId: menu.id,
-            dishId,
-        }));
+    const menuId = insertedMenus[0].id;
 
-    if (associations.length > 0) {
-        await db.insert(menuDishesTable).values(associations);
+    for (const dishId of dishIds) {
+        await db.insert(menuDishesTable).values({
+            menuId,
+            dishId: Number(dishId),
+        });
     }
 
     res.redirect("/menus");

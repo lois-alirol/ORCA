@@ -1,0 +1,8 @@
+<h1>{{allergen.name}}</h1>
+<hr>
+<div class="element">
+    <p>Cet allergene est présent dans</p>
+    {{#each dishes}}
+        <a href="/dishes">{{name}}</a>
+    {{/each}}
+</div>

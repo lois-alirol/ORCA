@@ -1,0 +1,34 @@
+<h1>Modifier le plat</h1>
+<hr>
+</hr>
+
+<form class="visible-form" action="/dishes/edit/{{dish.id}}" method="post">
+    <label>
+        Name
+        <input type="text" name="name" value="{{dish.name}}" required>
+    </label>
+    <label>
+        Description
+        <input type="text" name="description" value="{{dish.description}}" required>
+    </label>
+    <label>
+        Price
+        <input type="number" name="price" value="{{dish.priceCents}}">
+    </label>
+    <label>
+        <input type="checkbox" name="showcased" value="true" {{#if dish.showcased}}checked{{/if}}>
+        Mettre en avant sur la page d'accueil
+    </label>
+    <fieldset>
+        <legend>Allergènes</legend>
+        {{#each allergenes}}
+        <label>
+            <input type="checkbox" name="allergenIds" value="{{id}}" {{#if checked}}checked{{/if}}>
+            {{name}}
+        </label>
+        {{else}}
+        <p>Aucun allergène disponible.</p>
+        {{/each}}
+    </fieldset>
+    <input type="submit" id="submit" value="Modifier" required>
+</form>

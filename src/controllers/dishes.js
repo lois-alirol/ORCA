@@ -5,7 +5,7 @@ const multer = require("multer");
 const path = require("path");
 const router = express.Router();
 
-const {dishesTable, dishImagesTable} = require("../../db/schema");
+const { dishesTable, dishImagesTable, dishAllergensTable, allergensTable } = require("../../db/schema");
 const upload = multer({
     limits: {
         fileSize: 10000000 // 10MB files max
@@ -22,7 +22,7 @@ const upload = multer({
     dest: path.join(__dirname, "..", "..", "public", "uploads")
 });
 
-router.get("/",async (req, res) => {
+router.get("/", async (req, res) => {
     const dishes = await db.select().from(dishesTable);
 
     const dishesImages = await db.select()
@@ -34,18 +34,41 @@ router.get("/",async (req, res) => {
     });
 })
 
-router.get("/add", async(req,res) => {
-    res.render("dishes/addDishes")
+router.get("/add", async (req, res) => {
+
+    const allergenes = await db.select().from(allergensTable);
+
+    res.render("dishes/addDishes",
+        {
+            allergenes: allergenes
+        }
+    )
 })
 
-router.post("/add", async(req,res) => {
-    const { name , description, price} = req.body;
+router.post("/add", async (req, res) => {
+    const { name, description, price, showcased } = req.body;
+    const allergenIds = Array.isArray(req.body.allergenIds)
+        ? req.body.allergenIds
+        : req.body.allergenIds
+            ? [req.body.allergenIds]
+            : [];
 
-    await db.insert(dishesTable).values({
+
+    const insertedDishes = await db.insert(dishesTable).values({
         name: name,
         description: description,
-        priceCents: price
-    })
+        priceCents: price,
+        showcased: showcased === "true"
+    }).returning();
+
+    const dishId = insertedDishes[0].id;
+
+    for (const allergenId of allergenIds) {
+        await db.insert(dishAllergensTable).values({
+            dishId: Number(dishId),
+            allergenId: Number(allergenId)
+        });
+    }
 
     res.redirect("/dishes");
 });
@@ -62,10 +85,20 @@ router.get("/:id", async (req, res) => {
 
     const dish = dishData[0];
 
+    const allergenes = await db.select()
+        .from(dishAllergensTable)
+        .innerJoin(
+            allergensTable,
+            eq(dishAllergensTable.allergenId, allergensTable.id)
+        )
+        .where(eq(dishAllergensTable.dishId, dishId));
+
+
     res.render("dishes/dishDetail", {
         dishId: dishId,
         dish: dish,
-        dishImages: dishImages
+        dishImages: dishImages,
+        allergenes: allergenes
     });
 })
 
@@ -101,5 +134,64 @@ router.post("/delete/:id", async (req, res) => {
     res.redirect("/dishes");
 });
 
+router.get("/edit/:id", async (req, res) => {
+    const id = Number(req.params.id);
+
+    const dish = await db.select().from(dishesTable).where(eq(dishesTable.id, id));
+
+    const allAllergenes = await db.select().from(allergensTable);
+
+    const dishAllergenes = await db.select()
+        .from(dishAllergensTable)
+        .innerJoin(
+            allergensTable,
+            eq(dishAllergensTable.allergenId, allergensTable.id)
+        )
+        .where(eq(dishAllergensTable.dishId, id));
+
+    const dishAllergenIds = dishAllergenes.map(da => da.allergens.id);
+
+    const allergenesAvecCoche = allAllergenes.map(function (a) {
+        return {
+            id: a.id,
+            name: a.name,
+            checked: dishAllergenIds.includes(a.id)
+        };
+    });
+
+    res.render("dishes/editDishes", {
+        dish: dish[0],
+        allergenes: allergenesAvecCoche,
+    });
+
+});
+
+router.post("/edit/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    const { name, description, price, allergenIds, showcased } = req.body;
+
+    await db.update(dishesTable).set({
+        name: name,
+        description: description,
+        priceCents: price,
+        showcased: showcased === "true"
+    }).where(eq(dishesTable.id, id));
+
+    await db.delete(dishAllergensTable).where(eq(dishAllergensTable.dishId, id));
+
+    if (allergenIds) {
+        // Si une seule case cochée, allergenIds est un string, sinon un tableau
+        const ids = Array.isArray(allergenIds) ? allergenIds : [allergenIds];
+
+        for (const allergenId of ids) {
+            await db.insert(dishAllergensTable).values({
+                dishId: id,
+                allergenId: Number(allergenId)
+            });
+        }
+    }
+
+    res.redirect("/dishes");
+});
 
 module.exports = router;
