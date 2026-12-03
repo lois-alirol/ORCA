@@ -148,23 +148,46 @@ router.get("/edit/:id", async (req, res) => {
         )
         .where(eq(dishAllergensTable.dishId, id));
 
+    const dishAllergenIds = dishAllergenes.map(da => da.allergens.id);
+
+    const allergenesAvecCoche = allAllergenes.map(function (a) {
+        return {
+            id: a.id,
+            name: a.name,
+            checked: dishAllergenIds.includes(a.id)
+        };
+    });
+
     res.render("dishes/editDishes", {
         dish: dish[0],
-        allergenes: allAllergenes,
-        dishAllergenes: dishAllergenes
+        allergenes: allergenesAvecCoche,
     });
 
 });
 
 router.post("/edit/:id", async (req, res) => {
     const id = Number(req.params.id);
-    const { name, description, price } = req.body;
+    const { name, description, price, allergenIds } = req.body;
 
     await db.update(dishesTable).set({
         name: name,
         description: description,
         priceCents: price
     }).where(eq(dishesTable.id, id));
+
+    await db.delete(dishAllergensTable).where(eq(dishAllergensTable.dishId, id));
+
+    if (allergenIds) {
+        // Si une seule case cochée, allergenIds est un string, sinon un tableau
+        const ids = Array.isArray(allergenIds) ? allergenIds : [allergenIds];
+
+        for (const allergenId of ids) {
+            await db.insert(dishAllergensTable).values({
+                dishId: id,
+                allergenId: Number(allergenId)
+            });
+        }
+    }
 
     res.redirect("/dishes");
 });

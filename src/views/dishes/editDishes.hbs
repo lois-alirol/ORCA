@@ -19,7 +19,7 @@
         <legend>Allergènes</legend>
         {{#each allergenes}}
         <label>
-            <input type="checkbox" name="allergenIds" value="{{id}}">
+            <input type="checkbox" name="allergenIds" value="{{id}}" {{#if checked}}checked{{/if}}>
             {{name}}
         </label>
         {{else}}
