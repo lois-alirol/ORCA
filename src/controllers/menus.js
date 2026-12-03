@@ -23,7 +23,7 @@ router.get("/add", async (req, res) => {
 });
 
 router.post("/add", async (req, res) => {
-    const { name, description, createdAt } = req.body;
+    const { name, description, createdAt, showcased } = req.body;
 
     const dishIds = Array.isArray(req.body.dishIds)
         ? req.body.dishIds
@@ -35,6 +35,7 @@ router.post("/add", async (req, res) => {
         name,
         description,
         createdAt,
+        showcased: showcased === "true",
     }).returning();
 
     const menuId = insertedMenus[0].id;

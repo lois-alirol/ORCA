@@ -46,7 +46,7 @@ router.get("/add", async (req, res) => {
 })
 
 router.post("/add", async (req, res) => {
-    const { name, description, price } = req.body;
+    const { name, description, price, showcased } = req.body;
     const allergenIds = Array.isArray(req.body.allergenIds)
         ? req.body.allergenIds
         : req.body.allergenIds
@@ -57,7 +57,8 @@ router.post("/add", async (req, res) => {
     const insertedDishes = await db.insert(dishesTable).values({
         name: name,
         description: description,
-        priceCents: price
+        priceCents: price,
+        showcased: showcased === "true"
     }).returning();
 
     const dishId = insertedDishes[0].id;
@@ -167,12 +168,13 @@ router.get("/edit/:id", async (req, res) => {
 
 router.post("/edit/:id", async (req, res) => {
     const id = Number(req.params.id);
-    const { name, description, price, allergenIds } = req.body;
+    const { name, description, price, allergenIds, showcased } = req.body;
 
     await db.update(dishesTable).set({
         name: name,
         description: description,
-        priceCents: price
+        priceCents: price,
+        showcased: showcased === "true"
     }).where(eq(dishesTable.id, id));
 
     await db.delete(dishAllergensTable).where(eq(dishAllergensTable.dishId, id));

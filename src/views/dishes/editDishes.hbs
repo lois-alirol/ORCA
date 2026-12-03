@@ -15,6 +15,10 @@
         Price
         <input type="number" name="price" value="{{dish.priceCents}}">
     </label>
+    <label>
+        <input type="checkbox" name="showcased" value="true" {{#if dish.showcased}}checked{{/if}}>
+        Mettre en avant sur la page d'accueil
+    </label>
     <fieldset>
         <legend>Allergènes</legend>
         {{#each allergenes}}
