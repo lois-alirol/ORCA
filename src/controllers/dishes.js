@@ -35,17 +35,39 @@ router.get("/",async (req, res) => {
 })
 
 router.get("/add", async(req,res) => {
-    res.render("dishes/addDishes")
+
+    const allergenes = await db.select().from(allergensTable);
+
+    res.render("dishes/addDishes",
+        {
+            allergenes: allergenes
+        }
+    )
 })
 
 router.post("/add", async(req,res) => {
     const { name , description, price} = req.body;
+    const allergenIds = Array.isArray(req.body.allergenIds)
+        ? req.body.allergenIds
+        : req.body.allergenIds
+            ? [req.body.allergenIds]
+            : [];
+    
 
-    await db.insert(dishesTable).values({
+    const insertedDishes = await db.insert(dishesTable).values({
         name: name,
         description: description,
         priceCents: price
-    })
+    }).returning();
+
+    const dishId = insertedDishes[0].id;
+
+    for (const allergenId of allergenIds) {
+        await db.insert(dishAllergensTable).values({
+            dishId: Number(dishId),
+            allergenId: Number(allergenId)
+        });
+    }
 
     res.redirect("/dishes");
 });
@@ -119,6 +141,7 @@ router.get("/edit/:id", async (req, res) => {
     res.render("dishes/editDishes", {
         dish: dish[0]
     });
+
 });
 
 router.post("/edit/:id", async (req, res) => {
