@@ -1,0 +1,9 @@
+<form action="/categories/edit/{{category.id}}" method="POST">
+    <label for="name">Nom</label>
+    <input type="text" id="name" name="name" value="{{category.name}}" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" required>{{category.description}}"</textarea>
+
+    <button type="submit">Modifier</button>
+</form>

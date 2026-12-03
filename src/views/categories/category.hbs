@@ -1,8 +1,7 @@
-<link rel="stylesheet" href="/css/categorie.css" />
-<h1>Nos {{category}}</h1>
+<link rel="stylesheet" href="/css/categorie" />
 
-{{#each categoryType}}
-<a href="/dishes/{{id}}">{{name}}</a>
-<br>
-{{else}}
-{{/each}}
+<h1>Nos {{categoryType.categories.name}}s</h1>
+<p>Nos {{categoryType.categories.description}}s</p>
+
+<p>{{name}}</p>
+
