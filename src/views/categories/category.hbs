@@ -2,7 +2,9 @@
 <h1>Nos {{category}}</h1>
 
 {{#each categoryType}}
-<p>{{name}}</p>
+<a href="/dishes/{{id}}">{{name}}</a>
+<br>
+{{else}}
 {{/each}}
 
 
