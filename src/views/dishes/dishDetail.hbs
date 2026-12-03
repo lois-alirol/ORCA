@@ -1,16 +1,56 @@
-<form action="/dishes/{{dishId}}/images/upload" method="POST" enctype="multipart/form-data">
-    <input type="file" name="image">
-    <button type="submit">Upload</button>
-</form>
 
-{{dish.name}}
-{{dish.description}}
-{{dish.priceCents}}
+<div id="content">
 
-<hr>
+    <div class="element">
+        <h3>Ajouter une image</h3>
+        <form class="visible-form"
+              action="/dishes/{{dishId}}/images/upload"
+              method="POST"
+              enctype="multipart/form-data">
+            <label>
+                Choisir une image
+                <input type="file" name="image" accept="image/*" required>
+            </label>
+            <button type="submit" id="submit">
+                + Ajouter l'image
+            </button>
+        </form>
+    </div>
 
-{{#each dishImages }}
-    id: {{ id }}
-    dish id: {{ dishId }}
-    <img src="{{ filePath }}" alt="Alt" width="100">
-{{/each}}
+    <br>
+
+    <div class="element">
+        <h1>{{dish.name}}</h1>
+        <hr>
+        <h3>Description</h3>
+        <p>{{dish.description}}</p>
+        <hr>
+        <h3>Prix</h3>
+        <p>
+            {{dish.priceCents}} €
+        </p>
+    </div>
+
+    <br>
+
+    <div class="element">
+        <h2>Galerie du plat</h2>
+        <hr>
+        {{#if dishImages.length}}
+            <div class="row">
+                {{#each dishImages}}
+                    <div class="element">
+                        <img
+                            src="{{filePath}}"
+                            alt="Image de {{../dish.name}}"
+                            width="300px"
+                            height="300px"
+                        >
+                    </div>
+                {{/each}}
+            </div>
+        {{else}}
+            <p>Aucune image disponible pour ce plat.</p>
+        {{/if}}
+    </div>
+</div>

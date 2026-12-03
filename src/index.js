@@ -11,6 +11,7 @@ const path = require('path');
 const session = require("express-session");
 const isAuthenticated = require("./middlewares/auth");
 const {dishesTable, menusTable} = require("../db/schema");
+const {eq} = require("drizzle-orm");
 const SQLiteStore = require('connect-sqlite3')(session);
 
 app.set("view engine", "hbs");
@@ -40,11 +41,11 @@ app.use(passport.authenticate('session'));
 app.get("/", isAuthenticated, async (req, res) => {
     const dishes = await db.select()
         .from(dishesTable)
-        .limit(3);
+        .where(eq(dishesTable.showcased, true))
 
     const menus = await db.select()
         .from(menusTable)
-        .limit(3)
+        .where(eq(menusTable.showcased, true))
 
     res.render("index", {
         dishes: dishes,
