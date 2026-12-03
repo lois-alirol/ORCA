@@ -8,7 +8,10 @@
             </a>
             <p>{{description}}</p>
             <form action="/menus/delete/{{id}}" method="POST">
-                <button type="submit">Delete</button>
+                <button type="submit">Supprimer</button>
+            </form>
+            <form action="/menus/edit/{{id}}" mothod="POST">
+                <button type="submit">Modifier</button>
             </form>
         </li>
     {{/each}}

@@ -88,4 +88,18 @@ router.post("/delete/:id", async (req, res) => {
     res.redirect("/menus");
 });
 
+router.get("/edit/:id", async (req, res) => {
+    const id = Number(req.params.id)
+
+    const result = await db.select()
+    .from(menusTable)
+    .where(eq(menusTable.id, id));
+
+    menu = result[0];
+
+    res.render("menus/menuEdit", {
+        menu,
+    });
+
+});
 module.exports = router;
