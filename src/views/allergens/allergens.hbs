@@ -3,7 +3,7 @@
 
 <div class="box">
     {{#each allergens}}
-        <div class="element allergen">
+        <div class="element allergen" onclick="window.location.href='/allergens/{{id}}'">
             <h3>{{name}}</h3>
         </div>
     {{/each}}
