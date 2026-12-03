@@ -52,9 +52,10 @@ router.post("/add", async (req, res) => {
     res.redirect("/menus");
 });
 
-router.get("/details/:id", async (req, res) => {
+router.get("/:id", async (req, res) => {
     const id = Number(req.params.id);
-    if (!Number.isSafeInteger(id) || id < 1) {
+
+    if (!Number.isSafeInteger(id) || id < 0) {
         return res.sendStatus(400);
     }
 

@@ -42,12 +42,22 @@ cd ORCA
 npm install
 ```
 
-3. Ajouter des données pour tester l'application
+3. Copier le fichier .env.example en .env
+```shell
+cp .env.example .env
+```
+
+4. Créer la base de données
+```shell
+npx drizzle-kit migrate
+```
+
+5. Ajouter des données pour tester l'application
 ```shell
 npm run db:seed
 ```
 
-4. Démarrez l'application
+6. Démarrez l'application
 ```shell
 npm run prod
 ```
@@ -59,6 +69,11 @@ npm run prod
 ```shell
 git clone https://github.com/lois-alirol/ORCA.git
 cd ORCA
+```
+
+2.  Copier le fichier .env.example en .env
+```
+cp .env.example .env
 ```
 
 2. Construire l'image docker et démarrer le conteneur

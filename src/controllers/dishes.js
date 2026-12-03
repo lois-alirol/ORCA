@@ -23,10 +23,14 @@ const upload = multer({
 });
 
 router.get("/",async (req, res) => {
-
     const dishes = await db.select().from(dishesTable);
+
+    const dishesImages = await db.select()
+        .from(dishImagesTable)
+
     res.render("dishes/dishes", {
-        dishes,
+        dishes: dishes,
+        dishesImages: dishesImages
     });
 })
 

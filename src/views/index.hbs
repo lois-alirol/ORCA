@@ -1,5 +1,23 @@
 <h1>Bienvenue sur ORCA</h1>
 <hr></hr>
-<a href="/dishes">Voir les plats</a>
+<a href="/dishes">Tous les plats</a>
 <a href="/allergens">Voir les allergènes</a>
 <a href="/categories">Voir les catégories</a>
+
+<h2>Nos menus chics</h2>
+{{#each menus}}
+    <div class="element" onclick="window.location.href='/menus/{{id}}'">
+        <h3>{{name}}</h3>
+        <p>{{description}}</p>
+        <p>{{createdAt}}</p>
+    </div>
+{{/each}}
+
+<h2>Nos plats préférés</h2>
+{{#each dishes}}
+    <div class="element" onclick="window.location.href='/dishes/{{id}}'">
+        <h3>{{name}}</h3>
+        <p>{{description}}</p>
+        <p>{{priceCents}}</p>
+    </div>
+{{/each}}

@@ -115,9 +115,77 @@ body{
 }
 
 .element{
+    border: 1px solid transparent;
     border-radius: var(--radius);
     background-color: var(--main-color-2);
     padding: var(--spacing-2);
+    transition: all 100ms ease-in;
+}
+
+.element.head {
+    font-weight: bold;
+}
+
+.element .cell {
+    justify-content: center;
+    padding: 8px;
+    margin: 0 auto;
+}
+
+.element:hover {
+    cursor: pointer;
+    border: 1px solid var(--light-color-2)
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.element {
+    cursor: pointer;
+}
+
+.element td {
+    background-color: var(--main-color-2);
+    padding: var(--spacing-2);
+    transition: background-color 100ms ease-in;
+}
+
+.element td:first-child {
+    border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.element td:last-child {
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.element:hover td {
+    background-color: var(--light-color-2);
+}
+
+.element.head {
+    font-weight: bold;
+    cursor: default;
+}
+
+.element.head td {
+    background: transparent;
+}
+
+.element.head:hover td {
+    background: transparent;
+}
+
+.element .cell {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.element h3,
+.element p {
+    margin: 0;
 }
 
 button {

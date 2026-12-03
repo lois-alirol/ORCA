@@ -10,6 +10,7 @@ const path = require('path');
 
 const session = require("express-session");
 const isAuthenticated = require("./middlewares/auth");
+const {dishesTable, menusTable} = require("../db/schema");
 const SQLiteStore = require('connect-sqlite3')(session);
 
 app.set("view engine", "hbs");
@@ -36,16 +37,27 @@ app.use(passport.authenticate('session'));
 // a cette route (donc les requêtes avec comme deuxieme arg "isAuthenticated" vont
 // toutes passer par la fonction qui va verifier si l'utilisateur est connecté,
 // sinon il va être renvoyé a la page de connexion
-app.get("/", isAuthenticated, (req, res) => {
-    res.render("index");
+app.get("/", isAuthenticated, async (req, res) => {
+    const dishes = await db.select()
+        .from(dishesTable)
+        .limit(3);
+
+    const menus = await db.select()
+        .from(menusTable)
+        .limit(3)
+
+    res.render("index", {
+        dishes: dishes,
+        menus: menus
+    });
 })
 
 app.use("/auth", require("./controllers/auth"));
-app.use("/users", require("./controllers/users"));
-app.use("/dishes", require("./controllers/dishes"));
-app.use("/menus",require("./controllers/menus"));
-app.use("/categories",require("./controllers/categories"));
-app.use("/allergens", require("./controllers/allergens"));
+app.use("/users", isAuthenticated, require("./controllers/users"));
+app.use("/dishes",isAuthenticated, require("./controllers/dishes"));
+app.use("/menus",isAuthenticated, require("./controllers/menus"));
+app.use("/categories",isAuthenticated, require("./controllers/categories"));
+app.use("/allergens",isAuthenticated, require("./controllers/allergens"));
 
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server started on port ${PORT}`);
