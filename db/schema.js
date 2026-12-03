@@ -8,6 +8,7 @@ const {
     text,
     unique,
 } = require("drizzle-orm/sqlite-core");
+const {boolean} = require("drizzle-orm/pg-core");
 
 const usersTable = sqliteTable(
     "users",
@@ -27,6 +28,7 @@ const menusTable = sqliteTable("menus", {
     id: integer("id").primaryKey({ autoIncrement: true }),
     name: text("name").notNull(),
     description: text("description").notNull().default(""),
+    showcased: boolean("showcased").notNull().default(false),
     createdAt: text("created_at").notNull().default("CURRENT_TIMESTAMP"), // Date ISO : YYYY-MM-DD
 });
 
@@ -37,6 +39,7 @@ const dishesTable = sqliteTable(
         name: text("name").notNull(),
         description: text("description").notNull().default(""),
         priceCents: integer("price_cents").notNull(),
+        showcased: boolean("showcased").notNull().default(false),
     },
     (table) => [
         check("dishes_price_cents_nonnegative", sql`${table.priceCents} >= 0`),
