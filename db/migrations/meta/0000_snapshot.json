@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "2fa21c6a-5a17-4ede-b7e8-9b067c395678",
+  "id": "df820f3d-027f-45df-99d6-30794b907103",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "users": {
@@ -93,7 +93,8 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true,
-          "autoincrement": false
+          "autoincrement": false,
+          "default": "'CURRENT_TIMESTAMP'"
         }
       },
       "indexes": {},
@@ -241,21 +242,6 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
-        },
-        "alt_text": {
-          "name": "alt_text",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "position": {
-          "name": "position",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": 0
         }
       },
       "indexes": {
@@ -285,12 +271,7 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "checkConstraints": {
-        "dish_images_position_nonnegative": {
-          "name": "dish_images_position_nonnegative",
-          "value": "\"dish_images\".\"position\" >= 0"
-        }
-      }
+      "checkConstraints": {}
     },
     "menu_dishes": {
       "name": "menu_dishes",
@@ -308,14 +289,6 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
-        },
-        "position": {
-          "name": "position",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": 0
         }
       },
       "indexes": {
@@ -365,12 +338,7 @@
         }
       },
       "uniqueConstraints": {},
-      "checkConstraints": {
-        "menu_dishes_position_nonnegative": {
-          "name": "menu_dishes_position_nonnegative",
-          "value": "\"menu_dishes\".\"position\" >= 0"
-        }
-      }
+      "checkConstraints": {}
     },
     "dish_categories": {
       "name": "dish_categories",

@@ -27,7 +27,7 @@ const menusTable = sqliteTable("menus", {
     id: integer("id").primaryKey({ autoIncrement: true }),
     name: text("name").notNull(),
     description: text("description").notNull().default(""),
-    createdAt: text("created_at").notNull(), // Date ISO : YYYY-MM-DD
+    createdAt: text("created_at").notNull().default("CURRENT_TIMESTAMP"), // Date ISO : YYYY-MM-DD
 });
 
 const dishesTable = sqliteTable(
@@ -65,7 +65,6 @@ const dishImagesTable = sqliteTable(
     },
     (table) => [
         unique("dish_images_dish_file_unique").on(table.dishId, table.filePath),
-        check("dish_images_position_nonnegative", sql`${table.position} >= 0`),
     ],
 );
 
@@ -78,11 +77,9 @@ const menuDishesTable = sqliteTable(
         dishId: integer("dish_id")
             .notNull()
             .references(() => dishesTable.id, { onDelete: "cascade" }),
-        position: integer("position").notNull().default(0),
     },
     (table) => [
         primaryKey({ columns: [table.menuId, table.dishId] }),
-        check("menu_dishes_position_nonnegative", sql`${table.position} >= 0`),
         index("menu_dishes_dish_id_idx").on(table.dishId),
     ],
 );
