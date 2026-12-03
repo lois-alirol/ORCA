@@ -19,6 +19,15 @@
         <input type="checkbox" name="showcased" value="true" {{#if dish.showcased}}checked{{/if}}>
         Mettre en avant sur la page d'accueil
     </label>
+    <label>
+        Catégorie
+        <select name="categoryId">
+            {{#each categories}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+            {{/each}}
+        </select>
+    </label>
+
     <fieldset>
         <legend>Allergènes</legend>
         {{#each allergenes}}

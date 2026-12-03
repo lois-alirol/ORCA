@@ -20,6 +20,15 @@
         Mettre en avant sur la page d'accueil
     </label>
 
+    <label>
+        Catégorie
+        <select name="categoryId">
+            {{#each categories}}
+                <option value="{{id}}">{{name}}</option>
+            {{/each}}
+        </select>
+    </label>
+
     <fieldset>
         <legend>Allergènes</legend>
         {{#each allergenes}}

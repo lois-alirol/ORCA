@@ -5,7 +5,7 @@ const multer = require("multer");
 const path = require("path");
 const router = express.Router();
 
-const { dishesTable, dishImagesTable, dishAllergensTable, allergensTable } = require("../../db/schema");
+const { dishesTable, dishImagesTable, dishAllergensTable, allergensTable, categoriesTable, dishCategoriesTable } = require("../../db/schema");
 const upload = multer({
     limits: {
         fileSize: 10000000 // 10MB files max
@@ -37,16 +37,18 @@ router.get("/", async (req, res) => {
 router.get("/add", async (req, res) => {
 
     const allergenes = await db.select().from(allergensTable);
+    const categories = await db.select().from(categoriesTable);
 
     res.render("dishes/addDishes",
         {
-            allergenes: allergenes
+            allergenes: allergenes,
+            categories: categories
         }
     )
 })
 
 router.post("/add", async (req, res) => {
-    const { name, description, price, showcased } = req.body;
+    const { name, description, price, showcased, categoryId } = req.body;
     const allergenIds = Array.isArray(req.body.allergenIds)
         ? req.body.allergenIds
         : req.body.allergenIds
@@ -62,6 +64,13 @@ router.post("/add", async (req, res) => {
     }).returning();
 
     const dishId = insertedDishes[0].id;
+
+    if (categoryId) {
+        await db.insert(dishCategoriesTable).values({
+            dishId: Number(dishId),
+            categoryId: Number(categoryId)
+        });
+    }
 
     for (const allergenId of allergenIds) {
         await db.insert(dishAllergensTable).values({
@@ -93,12 +102,19 @@ router.get("/:id", async (req, res) => {
         )
         .where(eq(dishAllergensTable.dishId, dishId));
 
+    const dishCategory = await db.select()
+        .from(dishCategoriesTable)
+        .innerJoin(categoriesTable, eq(dishCategoriesTable.categoryId, categoriesTable.id))
+        .where(eq(dishCategoriesTable.dishId, dishId));
+
+    const category = dishCategory.length > 0 ? dishCategory[0].categories : null;
 
     res.render("dishes/dishDetail", {
         dishId: dishId,
         dish: dish,
         dishImages: dishImages,
-        allergenes: allergenes
+        allergenes: allergenes,
+        category: category
     });
 })
 
@@ -159,16 +175,33 @@ router.get("/edit/:id", async (req, res) => {
         };
     });
 
+    const allCategories = await db.select().from(categoriesTable);
+
+    const dishCategory = await db.select()
+        .from(dishCategoriesTable)
+        .where(eq(dishCategoriesTable.dishId, id));
+
+    const currentCategoryId = dishCategory.length > 0 ? dishCategory[0].categoryId : null;
+
+    const categoriesAvecSelection = allCategories.map(function (c) {
+        return {
+            id: c.id,
+            name: c.name,
+            selected: c.id === currentCategoryId
+        };
+    });
+
     res.render("dishes/editDishes", {
         dish: dish[0],
         allergenes: allergenesAvecCoche,
+        categories: categoriesAvecSelection,
     });
 
 });
 
 router.post("/edit/:id", async (req, res) => {
     const id = Number(req.params.id);
-    const { name, description, price, allergenIds, showcased } = req.body;
+    const { name, description, price, allergenIds, showcased, categoryId } = req.body;
 
     await db.update(dishesTable).set({
         name: name,
@@ -180,7 +213,6 @@ router.post("/edit/:id", async (req, res) => {
     await db.delete(dishAllergensTable).where(eq(dishAllergensTable.dishId, id));
 
     if (allergenIds) {
-        // Si une seule case cochée, allergenIds est un string, sinon un tableau
         const ids = Array.isArray(allergenIds) ? allergenIds : [allergenIds];
 
         for (const allergenId of ids) {
@@ -189,6 +221,15 @@ router.post("/edit/:id", async (req, res) => {
                 allergenId: Number(allergenId)
             });
         }
+    }
+
+    await db.delete(dishCategoriesTable).where(eq(dishCategoriesTable.dishId, id));
+
+    if (categoryId) {
+        await db.insert(dishCategoriesTable).values({
+            dishId: id,
+            categoryId: Number(categoryId)
+        });
     }
 
     res.redirect("/dishes");

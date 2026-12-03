@@ -26,6 +26,13 @@
             {{dish.priceCents}} €
         </p>
         <hr>
+        <h3>Catégorie</h3>
+        {{#if category}}
+            <p>{{category.name}}</p>
+        {{else}}
+            <p>Aucune catégorie</p>
+        {{/if}}
+        <hr>
         <h3>Allergènes</h3>
         {{#each allergenes}}
             <a href="/allergens">{{this.allergens.name}}</a>
