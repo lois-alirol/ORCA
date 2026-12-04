@@ -114,9 +114,16 @@ router.get("/:id", async (req, res, next) => {
             return next({status: 404, message: "Plat introuvable !"});
         }
 
-        const dishImages = await db.select()
-            .from(dishImagesTable)
-            .where(eq(dishImagesTable.dishId, dishId));
+    const dishImagesRaw = await db.select()
+    .from(dishImagesTable)
+    .where(eq(dishImagesTable.dishId, dishId));
+
+    //Rajoute /uploads devant le filepath des images
+    const dishImages = dishImagesRaw.map(img => ({
+    ...img,
+    filePath: img.filePath.startsWith("/") ? img.filePath : "/uploads/" + img.filePath
+    }));
+    
 
         const allergenes = await db.select()
             .from(dishAllergensTable)
