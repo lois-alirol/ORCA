@@ -1,6 +1,11 @@
-<h1>Catégories :</h1>
 <link rel="stylesheet" href="/css/global.css" />
-<a href="categories/boisson">Voir les boissons</a><br>
-<a href="categories/entrée">Voir les entrées</a><br>
-<a href="categories/plat">Voir les plats</a><br>
-<a href="categories/dessert">Voir les desserts</a>
+
+<h1>Catégories</h1>
+<hr>
+<a href="/categories/add">Ajouter une catégorie</a>
+
+{{#each categories}}
+    <div class="element" onclick="window.location.href='/categories/{{id}}'">
+        <h2>{{name}}</h2>
+    </div>
+{{/each}}
