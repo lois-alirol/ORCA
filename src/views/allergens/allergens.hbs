@@ -1,10 +1,12 @@
 <h1>Allergènes</h1>
-<hr></hr>
+<hr>
 
 <div class="box">
     {{#each allergens}}
-        <div class="element allergen" onclick="window.location.href='/allergens/{{id}}'">
-            <h3>{{name}}</h3>
+        <div class="element row">
+            <div class="element-content" onclick="window.location.href='/allergens/{{id}}'">
+                <h3>{{name}}</h3>
+            </div>
         </div>
     {{/each}}
 </div>

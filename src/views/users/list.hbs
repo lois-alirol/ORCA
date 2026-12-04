@@ -1,25 +1,31 @@
-<link rel="stylesheet" href="/css/users.css">
+<h1>Utilisateurs</h1>
+<hr>
 
-<h1>Utilisateurs : </h1>
-<hr></hr>
+<div class="box">
+    <a class="btn-style-2" href="/users/add">Ajouter</a>
 
-<a href="users/add">Ajouter</a>
-<ul>
     {{#each users}}
-        <li>
-            <p>{{name}}</p> <p>{{email}}</p><p>{{role}}</p>
-            <button class="delete-user" data-user="{{id}}">Delete</button>
-        </li>
+        <div class="element row">
+            <div class="element-content">
+                <h3>{{name}}</h3>
+                <p>{{email}}</p>
+                <p>{{role}}</p>
+            </div>
+
+            <div class="action-div">
+                <button class="delete-user" data-user="{{id}}">Supprimer</button>
+            </div>
+        </div>
     {{/each}}
-</ul>
+</div>
 
 <dialog id="confirm-dialog">
     <form method="dialog">
-        <h3>Confirm Deletion</h3>
-        <p>Are you sure you want to delete your account? This cannot be undone.</p>
+        <h3>Confirmer la suppression</h3>
+        <p>Voulez-vous vraiment supprimer cet utilisateur ? Cette action est irréversible.</p>
         <menu>
-            <button value="cancel">Cancel</button>
-            <button value="confirm">Yes, Delete</button>
+            <button value="cancel">Annuler</button>
+            <button value="confirm">Oui, supprimer</button>
         </menu>
     </form>
 </dialog>
@@ -29,13 +35,13 @@
     const confirmDialog = document.getElementById('confirm-dialog');
 
     deleteUserButtons.forEach(deleteUserButton => {
-        deleteUserButton.addEventListener("click", (e) => {
+        deleteUserButton.addEventListener("click", () => {
             confirmDialog.dataset.user = deleteUserButton.dataset.user;
             confirmDialog.showModal();
-        })
-    })
+        });
+    });
 
-    confirmDialog.addEventListener('close', (e) => {
+    confirmDialog.addEventListener('close', () => {
         const userId = confirmDialog.dataset.user;
 
         if (confirmDialog.returnValue === "confirm" && userId && !isNaN(userId)) {
@@ -44,5 +50,5 @@
                 headers: { 'Content-Type': 'application/json' },
             });
         }
-    })
+    });
 </script>

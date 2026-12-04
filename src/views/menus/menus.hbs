@@ -1,18 +1,25 @@
-<h1>Menus : </h1>
-<a href="menus/add">Ajouter</a>
-<ul>
+<h1>Menus</h1>
+<hr>
+
+<div class="box">
+    <a class="btn-style-2" href="/menus/add">Ajouter un menu</a>
+
     {{#each menus}}
-        <li>
-            <a href="/menus/{{id}}">
+        <div class="element row">
+            <div class="element-content" onclick="window.location.href='/menus/{{id}}'">
                 <h3>{{name}}</h3>
-            </a>
-            <p>{{description}}</p>
-            <form action="/menus/delete/{{id}}" method="POST">
-                <button type="submit">Supprimer</button>
-            </form>
-            <form action="/menus/edit/{{id}}" mothod="POST">
-                <button type="submit">Modifier</button>
-            </form>
-        </li>
+                <p>{{description}}</p>
+            </div>
+
+            <div class="action-div">
+                <form action="/menus/delete/{{id}}" method="POST">
+                    <button type="submit">Supprimer</button>
+                </form>
+                
+                <form action="/menus/edit/{{id}}" method="GET">
+                    <button type="submit">Modifier</button>
+                </form>
+            </div>
+        </div>
     {{/each}}
-</ul>
+</div>

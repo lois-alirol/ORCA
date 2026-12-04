@@ -2,10 +2,13 @@
 
 <h1>Catégories</h1>
 <hr>
-<a href="/categories/add">Ajouter une catégorie</a>
 
-{{#each categories}}
-    <div class="element" onclick="window.location.href='/categories/{{id}}'">
-        <h2>{{name}}</h2>
-    </div>
-{{/each}}
+<div class="box">
+    <a class="btn-style-2" href="/categories/add">Ajouter une catégorie</a>
+
+    {{#each categories}}
+        <div class="element" onclick="window.location.href='/categories/{{id}}'">
+            <h3>{{name}}</h3>
+        </div>
+    {{/each}}
+</div>

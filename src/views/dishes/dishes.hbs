@@ -1,43 +1,25 @@
 <h1>Plats</h1>
-<hr></hr>
+<hr>
 
 <div class="box">
-    <a href="dishes/add">Ajouter</a>
+    <a class="btn-style-2" href="/dishes/add">Ajouter</a>
 
-    <table>
-        <thead>
-            <tr class="element head">
-                <td>Nom</td>
-                <td>Description</td>
-                <td>Prix</td>
-                <td>Action</td>
-            </tr>
-        </thead>
-        <tbody>
-            {{#each dishes}}
-            <tr class="element" onClick="window.location.href='/dishes/{{id}}'">
-                <td class="cell">
-                    <h3>{{name}}</h3>
-                </td>
-                <td class="cell">
-                    <p>{{description}}</p>
-                </td>
-                <td class="cell">
-                    <p>{{priceCents}}</p>
-                </td>
+    {{#each dishes}}
+        <div class="element row">
+            <div class="element-content" onclick="window.location.href='/dishes/{{id}}'">
+                <h3>{{name}}</h3>
+                <p class="price">{{priceCents}}€</p>
+                <p>{{description}}</p>
+            </div>
 
-                <td class="cell">
-
-                    <form action="/dishes/delete/{{id}}" method="POST">
-                        <button type="submit">Supprimer</button>
-                    </form>
-                    <form action="/dishes/edit/{{id}}" method="GET">
-                        <button type="submit">Modifier</button>
-                    </form>
-                </td>
-            </tr>
-            {{/each}}
-        </tbody>
-    </table>
-
+            <div class="action-div">
+                <form action="/dishes/delete/{{id}}" method="POST">
+                    <button type="submit">Supprimer</button>
+                </form>
+                <form action="/dishes/edit/{{id}}" method="GET">
+                    <button type="submit">Modifier</button>
+                </form>
+            </div>
+        </div>
+    {{/each}}
 </div>

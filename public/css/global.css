@@ -17,6 +17,10 @@
     --radius: 10px;
 }
 
+*{
+    box-sizing: border-box;
+}
+
 @font-face {
     font-family: "OpenSans";
     src: url(../css/fonts/OpenSans.ttf);
@@ -66,6 +70,20 @@ p, h1, h2, h3 {
     color: var(--dark-color-2);
 }
 
+button {
+    cursor: pointer;
+}
+
+/*STYLE DES PRIX*/
+.price{
+    color: var(--light-color-1);
+    font-weight: 900;
+}
+
+.element-content .price{
+    margin-bottom: var(--spacing-2);
+}
+
 /*STYLE DE BOUTON 1*/
 a {
     color: var(--lighter-color-2);
@@ -90,7 +108,7 @@ a.btn-style-2, #submit {
 a.btn-style-2:hover, #submit:hover {
     color: var(--dark-color-2);
     background-color: var(--lighter-color-2);
-    transition: all 200ms;
+    transition: color 100ms ease-in, background-color 100ms ease-in;
 }
 
 body{
@@ -103,7 +121,6 @@ body{
     padding: var(--spacing-2);
     width: 70%;
     flex: 1;
-    box-sizing: border-box;
 }
 
 /*AFFICHAGE DES LISTES*/
@@ -114,33 +131,20 @@ body{
     gap: var(--spacing-3);
 }
 
+.box > a.btn-style-2 {
+    align-self: flex-start;
+}
+
 .element{
     border: 1px solid transparent;
     border-radius: var(--radius);
     background-color: var(--main-color-2);
     padding: var(--spacing-2);
-    transition: all 100ms ease-in;
-}
-
-.element.head {
-    font-weight: bold;
-}
-
-.element .cell {
-    justify-content: center;
-    padding: 8px;
-    margin: 0 auto;
+    transition: border 100ms ease-in, background-color 100ms ease-in;
 }
 
 .element:not(.no-hover):hover {
-    cursor: pointer;
     border: 1px solid var(--light-color-2);
-}
-
-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 8px;
 }
 
 .row {
@@ -149,45 +153,36 @@ table {
     justify-content: space-between;
     align-items: center;
 }
-.element td {
-    background-color: var(--main-color-2);
-    padding: var(--spacing-2);
-    transition: background-color 100ms ease-in;
-}
 
-.element td:first-child {
-    border-radius: var(--radius) 0 0 var(--radius);
-}
-
-.element td:last-child {
-    border-radius: 0 var(--radius) var(--radius) 0;
-}
-
-.element:hover td {
-    background-color: var(--light-color-2);
-}
-
-.element.head {
-    font-weight: bold;
-    cursor: default;
-}
-
-.element.head td {
-    background: transparent;
-}
-
-.element.head:hover td {
-    background: transparent;
-}
-
-.element .cell {
-    text-align: center;
-    vertical-align: middle;
+.element-content {
+    flex: 1;
+    gap: var(--spacing-2);
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
 }
 
 .element h3,
 .element p {
     margin: 0;
+}
+
+.action-div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    width: 140px;
+}
+
+.action-div form {
+    margin: 0;
+    width: 100%;
+}
+
+.action-div button {
+    width: 100%;
 }
 
 button {
