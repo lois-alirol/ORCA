@@ -89,15 +89,71 @@ router.post("/delete/:id", async (req, res) => {
 router.get("/edit/:id", async (req, res) => {
     const id = Number(req.params.id)
 
-    const result = await db.select()
+    const [menu] = await db.select()
     .from(menusTable)
     .where(eq(menusTable.id, id));
 
-    menu = result[0];
+    const allDishes = await db.select()
+        .from(dishesTable);
+
+    const selectDishes = await db.select()
+        .from(menuDishesTable)
+        .where(eq(menuDishesTable.menuId, id));
+
+    //Ajoute une propriété checked à chaque plat
+    const dishes = allDishes.map(dish => ({
+        ...dish,
+        checked: selectDishes.some(
+            selected => selected.dishId === dish.id
+        )
+    }));
 
     res.render("menus/menuEdit", {
         menu,
+        dishes
+    });
+});
+
+router.post("/edit/:id", async (req, res) => {
+    const id = Number(req.params.id);
+
+    const { name, description } = req.body;
+
+    const dishIds = Array.isArray(req.body.dishIds)
+        ? req.body.dishIds
+        : req.body.dishIds
+            ? [req.body.dishIds]
+            : [];
+
+    //Convertir en nombres 
+    const uniqueDishIds = dishIds.map(Number);
+
+    await db.transaction(async (tx) => {
+
+        //Modifie les informations du menu
+        await tx.update(menusTable)
+            .set({
+                name,
+                description
+            })
+            .where(eq(menusTable.id, id));
+
+        //Supprime les anciennes associations
+        await tx.delete(menuDishesTable)
+            .where(eq(menuDishesTable.menuId, id));
+
+        //Ajoute les nouvelles associations
+        if (uniqueDishIds.length > 0) {
+            await tx.insert(menuDishesTable).values(
+                uniqueDishIds.map(dishId => ({
+                    menuId: id,
+                    dishId
+                }))
+            );
+        }
     });
 
+    res.redirect("/menus");
 });
+
 module.exports = router;
