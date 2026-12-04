@@ -1,6 +1,6 @@
 const express = require("express");
 const db = require("../../db");
-const { eq } = require("drizzle-orm");
+const { eq, asc } = require("drizzle-orm");
 const {categoriesTable, dishesTable, dishCategoriesTable} = require("../../db/schema");
 const router = express.Router();
 

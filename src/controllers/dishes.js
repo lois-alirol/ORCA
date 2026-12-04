@@ -1,6 +1,6 @@
 const express = require("express");
 const db = require("../../db");
-const { eq } = require("drizzle-orm");
+const { eq, asc } = require("drizzle-orm");
 const multer = require("multer");
 const path = require("path");
 const router = express.Router();
@@ -23,7 +23,8 @@ const upload = multer({
 });
 
 router.get("/", async (req, res) => {
-    const dishes = await db.select().from(dishesTable);
+    const dishes = await db.select().from(dishesTable)
+    .orderBy(asc(dishesTable.name));
 
     const dishesImages = await db.select()
         .from(dishImagesTable)
