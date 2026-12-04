@@ -132,9 +132,9 @@ body{
     margin: 0 auto;
 }
 
-.element:hover {
+.element:not(.no-hover):hover {
     cursor: pointer;
-    border: 1px solid var(--light-color-2)
+    border: 1px solid var(--light-color-2);
 }
 
 table {
@@ -149,11 +149,6 @@ table {
     justify-content: space-between;
     align-items: center;
 }
-
-.element {
-    cursor: pointer;
-}
-
 .element td {
     background-color: var(--main-color-2);
     padding: var(--spacing-2);

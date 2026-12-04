@@ -1,8 +1,14 @@
 <h1>{{allergen.name}}</h1>
 <hr>
-<div class="element">
-    <p>Cet allergene est présent dans</p>
-    {{#each dishes}}
-        <a href="/dishes">{{name}}</a>
-    {{/each}}
+<div class="element no-hover">
+    {{#if dishes.length}}
+        <p>Cet allergène est présent dans les plats suivants :</p>
+        <ul>
+            {{#each dishes}}
+                <li><a href="/dishes/{{id}}">{{name}}</a></li>
+            {{/each}}
+        </ul>
+    {{else}}
+        <p>Aucun plat ne contient cet allergène.</p>
+    {{/if}}
 </div>

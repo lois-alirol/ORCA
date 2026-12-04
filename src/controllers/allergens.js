@@ -15,25 +15,25 @@ router.get("/",async (req, res) => {
 router.get("/:id", async (req, res) => {
     const allergenId = Number(req.params.id);
 
-    //console.log(allergenId);//SUPPR
-
     if (!Number.isSafeInteger(allergenId) || allergenId < 0) {
         return res.sendStatus(400);
     }
 
     const [allergen] = await db.select()
         .from(allergensTable)
-        .innerJoin(dishAllergensTable, eq(allergensTable.id, dishAllergensTable.allergenId))
-        .innerJoin(dishesTable, eq(dishAllergensTable.allergenId, dishesTable.id))
-        .where(eq(allergensTable.id, allergenId))
+        .where(eq(allergensTable.id, allergenId));
 
-    console.log(allergen);
+    const dishes = await db.select({id: dishesTable.id, name: dishesTable.name,})
+        .from(dishAllergensTable)
+        .innerJoin(dishesTable, eq(dishAllergensTable.dishId, dishesTable.id))
+        .where(eq(dishAllergensTable.allergenId, allergenId));
 
     res.render("allergens/allergenDetail", {
-        allergen: allergen.allergens,
-        dishes: allergen.dishes,
+        allergen: allergen,
+        dishes: dishes,
     })
     
+    console.log(allergen, dishes)
 });
 
 module.exports = router;
