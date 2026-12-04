@@ -10,6 +10,8 @@ const path = require('path');
 
 const session = require("express-session");
 const isAuthenticated = require("./middlewares/auth");
+const error = require("./middlewares/error")
+
 const {dishesTable, menusTable} = require("../db/schema");
 const {eq} = require("drizzle-orm");
 const SQLiteStore = require('connect-sqlite3')(session);
@@ -59,6 +61,8 @@ app.use("/dishes",isAuthenticated, require("./controllers/dishes"));
 app.use("/menus",isAuthenticated, require("./controllers/menus"));
 app.use("/categories",isAuthenticated, require("./controllers/categories"));
 app.use("/allergens",isAuthenticated, require("./controllers/allergens"));
+
+app.use(error)
 
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server started on port ${PORT}`);

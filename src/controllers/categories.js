@@ -1,6 +1,6 @@
 const express = require("express");
 const db = require("../../db");
-const { eq } = require("drizzle-orm");
+const { eq, asc } = require("drizzle-orm");
 const {categoriesTable, dishesTable, dishCategoriesTable} = require("../../db/schema");
 const router = express.Router();
 
@@ -12,57 +12,106 @@ router.get("/", async (req, res) => {
     });
 })
 
-router.get("/edit/:id", async (req, res) =>{
-    const id = Number(req.params.id);
+router.get("/edit/:id", async (req, res, next) =>{
+    try{
+        const id = Number(req.params.id);
 
-    const [category] = await db.select()
-        .from(categoriesTable)
-        .where(eq(categoriesTable.id, id));
+        if (!Number.isSafeInteger(id) || id < 0) {
+            return next({status: 400, message: "ID de catégorie invalide !"});
+        }
 
-    res.render("categories/categoryEdit", {
-        category: category
-    })
+        const [category] = await db.select()
+            .from(categoriesTable)
+            .where(eq(categoriesTable.id, id));
+
+        if (!category) {
+            return next({status: 404, message: "Catégorie introuvable !"});
+        }
+
+        res.render("categories/categoryEdit", {
+            category: category
+        })
+    }
+    catch (err){
+        next(err)
+    }
 })
 
-router.post("/edit/:id", async (req, res) => {
-    const { name, description } = req.body;
-    const category = Number(req.params.id)
+router.post("/edit/:id", async (req, res, next) => {
+    try{
+        const { name, description } = req.body;
+        const category = Number(req.params.id)
 
-    await db.update(categoriesTable).set({
-        name,
-        description,
-    }).where(eq(categoriesTable.id, category))
+        if (!Number.isSafeInteger(category) || category < 0) {
+            return next({status: 400, message: "ID de catégorie invalide !"});
+        }
 
-    res.redirect("/categories");
+        //Vérif. que la catégorie existe dans la BDD avant de la modifier
+        const [existingCategory] = await db.select()
+            .from(categoriesTable)
+            .where(eq(categoriesTable.id, category));
+
+        if (!existingCategory) {
+            return next({status: 404, message: "Catégorie introuvable !"});
+        }
+
+        await db.update(categoriesTable).set({
+            name,
+            description,
+        }).where(eq(categoriesTable.id, category))
+
+        res.redirect("/categories");
+    }
+    catch(err){
+        next(err)
+    }
 });
 
 router.get("/add", (req, res) =>{
     res.render("categories/categoryAdd")
 })
 
-router.post("/add", async (req, res) => {
-    const { name, description } = req.body;
+router.post("/add", async (req, res, next) => {
+    try {
+        const { name, description } = req.body;
 
-    await db.insert(categoriesTable).values({
-        name,
-        description,
-    });
+        await db.insert(categoriesTable).values({
+            name,
+            description,
+        });
 
-    res.redirect("/categories");
+        res.redirect("/categories");
+    }
+    catch (err) {
+        next(err);
+    }
 });
 
-router.get("/:id", async (req, res) => {
-    const category = Number(req.params.id)
+router.get("/:id", async (req, res, next) => {
+    try{
+        const category = Number(req.params.id)
 
-    const [categoryType] = await db.select()
-        .from(categoriesTable)
-        .leftJoin(dishCategoriesTable, eq(categoriesTable.id, dishCategoriesTable.categoryId))
-        .leftJoin(dishesTable, eq(dishCategoriesTable.dishId, dishesTable.id))
-        .where(eq(categoriesTable.id, category));
+        if (!Number.isSafeInteger(category) || category < 0) {
+            return next({status: 400, message: "ID de catégorie invalide !"})
+        }
 
-    res.render("categories/category", {
-        categoryType,
-    });
+        const [categoryType] = await db.select()
+            .from(categoriesTable)
+            .leftJoin(dishCategoriesTable, eq(categoriesTable.id, dishCategoriesTable.categoryId))
+            .leftJoin(dishesTable, eq(dishCategoriesTable.dishId, dishesTable.id))
+            .where(eq(categoriesTable.id, category));
+
+        if (!categoryType){
+            return next({status: 404, message : "Catégorie introuvable !"})
+        }
+
+        res.render("categories/category", {
+            categoryType,
+        });
+    }
+    catch (err){
+        next(err)
+    }
 })
 
 module.exports = router;
