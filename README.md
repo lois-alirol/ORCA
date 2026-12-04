@@ -92,7 +92,7 @@ docker compose exec app npx drizzle-kit migrate
 docker compose exec app npm run db:seed
 ```
 
-URL (par défaut) de l'application lancée: `https://localhost:3008/`
+URL (par défaut) de l'application lancée: `http://localhost:3008/`
 
 Une version publique est également disponible à cette adresse: `jsp.com/onverraplustardtrust`
 
