@@ -1,12 +1,12 @@
 const express = require("express");
 const db = require("../../db");
-const { eq } = require("drizzle-orm");
+const { eq, asc } = require("drizzle-orm");
 const { menusTable, menuDishesTable, dishesTable } = require("../../db/schema");
 const router = express.Router();
 
 router.get("/", async (req, res) => {
 
-    const menus = await db.select().from(menusTable);
+    const menus = await db.select().from(menusTable).orderBy(asc(menusTable.name));
 
     res.render("menus/menus", {
         menus
