@@ -12,6 +12,12 @@
         Description
         <input type="text" name="description" value="{{menu.description}}" required>
     </label>
+    
+    <label>
+        <input type="checkbox" name="showcased" value="true"
+        {{#if menu.showcased}}checked{{/if}}>
+        Mettre en avant sur la page d'accueil
+    </label>
 
     <fieldset>
         <legend>Plats du menu</legend>

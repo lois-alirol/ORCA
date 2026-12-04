@@ -117,7 +117,7 @@ router.get("/edit/:id", async (req, res) => {
 router.post("/edit/:id", async (req, res) => {
     const id = Number(req.params.id);
 
-    const { name, description } = req.body;
+    const { name, description, showcased } = req.body;
 
     const dishIds = Array.isArray(req.body.dishIds)
         ? req.body.dishIds
@@ -134,7 +134,8 @@ router.post("/edit/:id", async (req, res) => {
         await tx.update(menusTable)
             .set({
                 name,
-                description
+                description,
+                showcased : showcased === "true",
             })
             .where(eq(menusTable.id, id));
 
