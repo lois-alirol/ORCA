@@ -111,7 +111,7 @@ router.get("/:id", async (req, res, next) => {
         }
 
         const categoryType = rows[0];
-        
+
         const dishes = rows
             .map(row => row.dishes)
             .filter(dish => dish !== null);
@@ -125,5 +125,32 @@ router.get("/:id", async (req, res, next) => {
         next(err)
     }
 })
+
+router.post("/delete/:id", async (req, res, next) => {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isSafeInteger(id) || id < 0) {
+            return next({ status: 400, message: "ID du menu invalide !" });
+        }
+
+        //Vérif. que la catégorie existe 
+        const [category] = await db.select()
+            .from(categoriesTable)
+            .where(eq(categoriesTable.id, id));
+
+        if (!category) {
+            return next({ status: 404, message: "Menu introuvable !" });
+        }
+
+        await db.delete(categoriesTable).where(eq(categoriesTable.id, id));
+
+        res.redirect("/categories");
+    }
+    catch (err) {
+        next(err);
+    }
+});
+
 
 module.exports = router;

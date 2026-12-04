@@ -7,8 +7,15 @@
     <a class="btn-style-2" href="/categories/add">Ajouter une catégorie</a>
 
     {{#each categories}}
-        <div class="element element-content" onclick="window.location.href='/categories/{{id}}'">
-            <h3>{{name}}</h3>
+        <div class="element row">
+            <div class="element element-content" onclick="window.location.href='/categories/{{id}}'">
+                <h3>{{name}}</h3>
+                <div class="action-div">
+                <form action="/categories/delete/{{id}}" method="POST">
+                    <button type="submit">Supprimer</button>
+                </form>
+                </div>
+            </div>
         </div>
     {{/each}}
 </div>
