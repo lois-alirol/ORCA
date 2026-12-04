@@ -12,7 +12,7 @@ router.get("/", async (req, res, next) => {
             categories,
         });
     }
-    catch{
+    catch (err) {
         next(err)
     }
 })
@@ -131,7 +131,7 @@ router.post("/delete/:id", async (req, res, next) => {
         const id = Number(req.params.id);
 
         if (!Number.isSafeInteger(id) || id < 0) {
-            return next({ status: 400, message: "ID du menu invalide !" });
+            return next({ status: 400, message: "ID de la catégorie invalide !" });
         }
 
         //Vérif. que la catégorie existe 
@@ -140,7 +140,7 @@ router.post("/delete/:id", async (req, res, next) => {
             .where(eq(categoriesTable.id, id));
 
         if (!category) {
-            return next({ status: 404, message: "Menu introuvable !" });
+            return next({ status: 404, message: "Catégorie introuvable !" });
         }
 
         await db.delete(categoriesTable).where(eq(categoriesTable.id, id));
@@ -151,6 +151,5 @@ router.post("/delete/:id", async (req, res, next) => {
         next(err);
     }
 });
-
 
 module.exports = router;
