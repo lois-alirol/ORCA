@@ -17,7 +17,7 @@ router.get("/:id", async (req, res, next) => {
         const allergenId = Number(req.params.id);
 
         if (!Number.isSafeInteger(allergenId) || allergenId < 0) {
-            return res.sendStatus(400);
+            return next({status: 400, message: "ID d'allergène invalide !"})
         }
 
         const [allergen] = await db.select()
