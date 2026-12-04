@@ -12,28 +12,35 @@ router.get("/",async (req, res) => {
     });
 })
 
-router.get("/:id", async (req, res) => {
-    const allergenId = Number(req.params.id);
+router.get("/:id", async (req, res, next) => {
+    try{
+        const allergenId = Number(req.params.id);
 
-    if (!Number.isSafeInteger(allergenId) || allergenId < 0) {
-        return res.sendStatus(400);
+        if (!Number.isSafeInteger(allergenId) || allergenId < 0) {
+            return res.sendStatus(400);
+        }
+
+        const [allergen] = await db.select()
+            .from(allergensTable)
+            .where(eq(allergensTable.id, allergenId));
+
+        const dishes = await db.select({id: dishesTable.id, name: dishesTable.name,})
+            .from(dishAllergensTable)
+            .innerJoin(dishesTable, eq(dishAllergensTable.dishId, dishesTable.id))
+            .where(eq(dishAllergensTable.allergenId, allergenId));
+
+        if (!allergen){
+            return next({status: 404, message: "Allergène introuvable !"})
+        }
+
+        res.render("allergens/allergenDetail", {
+            allergen: allergen,
+            dishes: dishes,
+        })
     }
-
-    const [allergen] = await db.select()
-        .from(allergensTable)
-        .where(eq(allergensTable.id, allergenId));
-
-    const dishes = await db.select({id: dishesTable.id, name: dishesTable.name,})
-        .from(dishAllergensTable)
-        .innerJoin(dishesTable, eq(dishAllergensTable.dishId, dishesTable.id))
-        .where(eq(dishAllergensTable.allergenId, allergenId));
-
-    res.render("allergens/allergenDetail", {
-        allergen: allergen,
-        dishes: dishes,
-    })
-    
-    console.log(allergen, dishes)
+    catch (err){
+        next(err)
+    }
 });
 
 module.exports = router;
