@@ -2,14 +2,9 @@
 <hr></hr>
 
 <form id="add-user" action="/users/add" method="post" class="visible-form">
-    <p class="error {{# if error }}hidden{{/if}}" id="error-field">
-        {{#if error}}
-            {{ error }}
-        {{/if}}
-    </p>
     <label>
-        Nom
-        <input type="text" name = "name" required>
+       Nom
+       <input type="text" name = "name" required>
     </label>
     <label>
         Email

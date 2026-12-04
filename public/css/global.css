@@ -199,33 +199,107 @@ button {
 
 /*FORMULAIRES*/
 
-form.visible-form label {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    align-items: center;
-    gap: var(--spacing-2);
+input, select, textarea,button {
+    font: inherit; /*MEME VALEUR QUE LE PARENT*/
 }
-
 form.visible-form {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-2);
+    gap: var(--spacing-3);
     border: 2px solid var(--light-color-2);
     background-color: var(--main-color-2);
     border-radius: var(--radius);
     padding: var(--spacing-3);
 }
 
-input{
-    background-color: var(--main-color-2);
+form.visible-form label {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: var(--spacing-2);
+    color: var(--dark-color-2);
+    font-weight: 600;
+}
+
+input:not([type="checkbox"]), select, textarea {
+    background-color: var(--main-color);
     border-radius: var(--radius);
     padding: var(--spacing-2);
     border: 2px solid var(--light-color-2);
-    outline: none;
     color: var(--dark-color-2);
 }
 
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--lighter-color-2);
+}
+
+form.visible-form label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-weight: normal;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--light-color-2);
+}
+
+form.visible-form fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    border: 2px solid var(--light-color-2);
+    border-radius: var(--radius);
+    padding: var(--spacing-3);
+}
+
+form.visible-form legend {
+    color: var(--dark-color-2);
+    font-weight: 600;
+    padding: 0 var(--spacing-2);
+}
+
+form.visible-form button {
+    padding: var(--spacing-2);
+    background-color: var(--dark-color-2);
+    color: var(--lighter-color-2);
+    font: inherit;
+    font-weight: 600;
+    border-radius: var(--radius);
+    border: none;
+    transition: color 100ms ease-in, background-color 100ms ease-in;
+}
+
+form.visible-form button:hover {
+    color: var(--dark-color-2);
+    background-color: var(--lighter-color-2);
+}
+
+#description{
+    min-height: 6em;
+    resize: vertical;
+}
+
 /*DETAILS*/
+
+.image-chooser-div input[type="file"]::file-selector-button {
+    background-color: var(--dark-color-2);
+    color: var(--lighter-color-2);
+    font: inherit;
+    border: none;
+    border-radius: var(--radius);
+    padding: var(--spacing-2);
+    margin-right: var(--spacing-3);
+    cursor: pointer;
+    font-weight: 600;
+    transition: color 100ms ease-in, background-color 100ms ease-in;
+}
+
+.image-chooser-div input[type="file"]::file-selector-button:hover {
+    color: var(--dark-color-2);
+    background-color: var(--lighter-color-2);
+}
 
 .element > h3, .element > form{
     margin: 0;

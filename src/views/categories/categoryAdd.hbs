@@ -1,9 +1,14 @@
-<form action="/categories/add" method="POST">
-    <label for="name">Nom</label>
-    <input type="text" id="name" name="name" required>
+<h1>Créer une catégorie</h1>
+<hr></hr>
 
-    <label for="description">Description</label>
-    <textarea id="description" name="description" required></textarea>
+<form action="/categories/add" class="visible-form" method="POST">
+    <label for="name">Nom
+            <input type="text" id="name" name="name" required>
+    </label>
 
-    <button type="submit">Create</button>
+    <label for="description">Description
+        <textarea id="description" name="description" required></textarea>
+    </label>
+
+    <button type="submit">Créer</button>
 </form>

@@ -1,63 +1,56 @@
+<h1>{{dish.name}}</h1>
+<hr>
+<h3>Description</h3>
+<p>{{dish.description}}</p>
+<hr>
+<h3>Prix</h3>
+<p>
+    {{dish.priceCents}} €
+</p>
+<hr>
+<h3>Catégorie</h3>
+{{#if category}}
+    <p>{{category.name}}</p>
+{{else}}
+    <p>Aucune catégorie</p>
+{{/if}}
+<hr>
+<h3>Allergènes</h3>
+{{#each allergenes}}
+    <a href="/allergens">{{this.allergens.name}}</a>
+{{/each}}
 
-
-    <h3>Ajouter une image</h3>
-    <form class="visible-form"
-              action="/dishes/{{dishId}}/images/upload"
-              method="POST"
-              enctype="multipart/form-data">
-            <label>
-                Choisir une image
-                <input type="file" name="image" accept="image/*" required>
-            </label>
-            <button type="submit" id="submit">
-                + Ajouter l'image
-            </button>
-        </form>
-
-    <br>
-
-        <h1>{{dish.name}}</h1>
-        <hr>
-        <h3>Description</h3>
-        <p>{{dish.description}}</p>
-        <hr>
-        <h3>Prix</h3>
-        <p>
-            {{dish.priceCents}} €
-        </p>
-        <hr>
-        <h3>Catégorie</h3>
-        {{#if category}}
-            <p>{{category.name}}</p>
-        {{else}}
-            <p>Aucune catégorie</p>
-        {{/if}}
-        <hr>
-        <h3>Allergènes</h3>
-        {{#each allergenes}}
-            <a href="/allergens">{{this.allergens.name}}</a>
-        {{/each}}
-
-    <br>
-
-
-        <h2>Galerie du plat</h2>
-        <hr>
-        {{#if dishImages.length}}
-            <div class="row">
-                {{#each dishImages}}
-                    <div class="element">
-                        <img
-                            src="{{filePath}}"
-                            alt="Image de {{../dish.name}}"
-                            width="300px"
-                            height="300px"
-                        >
-                    </div>
-                {{/each}}
+<h2>Galerie du plat</h2>
+<hr>
+{{#if dishImages.length}}
+    <div class="row">
+        {{#each dishImages}}
+            <div class="element">
+                <img
+                    src="{{filePath}}"
+                    alt="Image de {{../dish.name}}"
+                    width="300px"
+                    height="300px"
+                >
             </div>
-        {{else}}
-            <p>Aucune image disponible pour ce plat.</p>
-        {{/if}}
+        {{/each}}
+    </div>
+{{else}}
+    <p>Aucune image disponible pour ce plat.</p>
+{{/if}}
 
+<h3>Ajouter une image</h3>
+<form class="visible-form"
+    action="/dishes/{{dishId}}/images/upload"
+    method="POST"
+    enctype="multipart/form-data">
+    <div class="image-chooser-div">
+        <label>Choisir une image
+            <input type="file" name="image" accept="image/*" required>
+        </label>
+    </div>
 
+    <button type="submit" id="submit">
+        Ajouter l'image
+    </button>
+</form>
