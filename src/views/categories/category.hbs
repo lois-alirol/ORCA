@@ -1,13 +1,10 @@
-<h1>Nos {{category.name}}s</h1>
+<h1>Nos {{categoryType.categories.name}}s</h1>
 <hr>
-<p>{{category.description}}</p>
+<p>{{categoryType.categories.description}}</p>
 
 <ul>
     {{#each dishes}}
-        <li>
-            {{this.name}}
-            {{#if this.description}}, {{this.description}}{{/if}}
-        </li>
+        <li>{{this.name}}</li>
     {{else}}
         <p>Aucun plat dans cette catégorie pour le moment.</p>
     {{/each}}

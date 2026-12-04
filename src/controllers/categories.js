@@ -2,7 +2,6 @@ const express = require("express");
 const db = require("../../db");
 const { eq, asc } = require("drizzle-orm");
 const {categoriesTable, dishesTable, dishCategoriesTable} = require("../../db/schema");
-const { aliasedTableColumn } = require("drizzle-orm");
 const router = express.Router();
 
 router.get("/", async (req, res, next) => {
@@ -94,36 +93,37 @@ router.post("/add", async (req, res, next) => {
 });
 
 router.get("/:id", async (req, res, next) => {
-    try {
-        const categoryId = Number(req.params.id);
+    try{
+        const category = Number(req.params.id)
 
-        if (!Number.isSafeInteger(categoryId) || categoryId < 0) {
-            return next({ status: 400, message: "ID de catégorie invalide !" });
+        if (!Number.isSafeInteger(category) || category < 0) {
+            return next({status: 400, message: "ID de catégorie invalide !"})
         }
 
-        const [category] = await db.select()
+        const rows = await db.select()
             .from(categoriesTable)
-            .where(eq(categoriesTable.id, categoryId));
+            .leftJoin(dishCategoriesTable, eq(categoriesTable.id, dishCategoriesTable.categoryId))
+            .leftJoin(dishesTable, eq(dishCategoriesTable.dishId, dishesTable.id))
+            .where(eq(categoriesTable.id, category));
 
-        if (!category) {
-            return next({ status: 404, message: "Catégorie introuvable !" });
+        if (rows.length === 0){
+            return next({status: 404, message : "Catégorie introuvable !"})
         }
 
-        const dishes = await db.select({
-                id: dishesTable.id,
-                name: dishesTable.name,
-                description: dishesTable.description,
-            })
-            .from(dishesTable)
-            .innerJoin(dishCategoriesTable, eq(dishesTable.id, dishCategoriesTable.dishId))
-            .where(eq(dishCategoriesTable.categoryId, categoryId));
+        const categoryType = rows[0];
+        
+        const dishes = rows
+            .map(row => row.dishes)
+            .filter(dish => dish !== null);
 
-        res.render("categories/category", { category, dishes });
+        res.render("categories/category", {
+            categoryType,
+            dishes,
+        });
     }
-    catch (err) {
-        next(err);
+    catch (err){
+        next(err)
     }
-});
-
+})
 
 module.exports = router;
