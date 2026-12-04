@@ -1,12 +1,14 @@
 const express = require("express");
 const db = require("../../db");
 const { eq, asc } = require("drizzle-orm");
-const {categoriesTable, dishesTable, dishCategoriesTable} = require("../../db/schema");
+const {categoriesTable, dishesTable} = require("../../db/schema");
 const router = express.Router();
 
 router.get("/", async (req, res, next) => {
     try{
-        const categories = await db.select().from(categoriesTable);
+        const categories = await db.select()
+            .from(categoriesTable)
+            .orderBy(asc(categoriesTable.name))
 
         res.render("categories/categories", {
             categories,
@@ -102,8 +104,7 @@ router.get("/:id", async (req, res, next) => {
 
         const rows = await db.select()
             .from(categoriesTable)
-            .leftJoin(dishCategoriesTable, eq(categoriesTable.id, dishCategoriesTable.categoryId))
-            .leftJoin(dishesTable, eq(dishCategoriesTable.dishId, dishesTable.id))
+            .leftJoin(dishesTable, eq(categoriesTable.id, dishesTable.categoryId))
             .where(eq(categoriesTable.id, category));
 
         if (rows.length === 0){

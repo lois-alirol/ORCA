@@ -40,6 +40,10 @@ const dishesTable = sqliteTable(
         description: text("description").notNull().default(""),
         priceCents: integer("price_cents").notNull(),
         showcased: boolean("showcased").notNull().default(false),
+
+        categoryId: integer("category_id")
+            .notNull()
+            .references(() => categoriesTable.id, { onDelete: "cascade" }),
     },
     (table) => [
         check("dishes_price_cents_nonnegative", sql`${table.priceCents} >= 0`),
@@ -87,22 +91,6 @@ const menuDishesTable = sqliteTable(
     ],
 );
 
-const dishCategoriesTable = sqliteTable(
-    "dish_categories",
-    {
-        dishId: integer("dish_id")
-            .notNull()
-            .references(() => dishesTable.id, { onDelete: "cascade" }),
-        categoryId: integer("category_id")
-            .notNull()
-            .references(() => categoriesTable.id, { onDelete: "cascade" }),
-    },
-    (table) => [
-        primaryKey({ columns: [table.dishId, table.categoryId] }),
-        index("dish_categories_category_id_idx").on(table.categoryId),
-    ],
-);
-
 const dishAllergensTable = sqliteTable(
     "dish_allergens",
     {
@@ -127,6 +115,5 @@ module.exports = {
     allergensTable,
     dishImagesTable,
     menuDishesTable,
-    dishCategoriesTable,
     dishAllergensTable,
 };

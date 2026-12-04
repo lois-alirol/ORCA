@@ -5,7 +5,7 @@ const multer = require("multer");
 const path = require("path");
 const router = express.Router();
 
-const { dishesTable, dishImagesTable, dishAllergensTable, allergensTable, categoriesTable, dishCategoriesTable } = require("../../db/schema");
+const { dishesTable, dishImagesTable, dishAllergensTable, allergensTable, categoriesTable } = require("../../db/schema");
 const upload = multer({
     limits: {
         fileSize: 10000000 // 10MB files max
@@ -42,8 +42,13 @@ router.get("/", async (req, res, next) => {
 
 router.get("/add", async (req, res, next) => {
     try {
-        const allergenes = await db.select().from(allergensTable);
-        const categories = await db.select().from(categoriesTable);
+        const allergenes = await db.select()
+            .from(allergensTable)
+            .orderBy(asc(allergensTable.name))
+
+        const categories = await db.select()
+            .from(categoriesTable)
+            .orderBy(asc(categoriesTable.name));
 
         res.render("dishes/addDishes",
             {
@@ -70,17 +75,11 @@ router.post("/add", async (req, res, next) => {
             name: name,
             description: description,
             priceCents: price,
-            showcased: showcased === "true"
+            showcased: showcased === "true",
+            categoryId: categoryId
         }).returning();
 
         const dishId = insertedDishes[0].id;
-
-        if (categoryId) {
-            await db.insert(dishCategoriesTable).values({
-                dishId: Number(dishId),
-                categoryId: Number(categoryId)
-            });
-        }
 
         for (const allergenId of allergenIds) {
             await db.insert(dishAllergensTable).values({
@@ -114,16 +113,15 @@ router.get("/:id", async (req, res, next) => {
             return next({status: 404, message: "Plat introuvable !"});
         }
 
-    const dishImagesRaw = await db.select()
-    .from(dishImagesTable)
-    .where(eq(dishImagesTable.dishId, dishId));
+        const dishImagesRaw = await db.select()
+            .from(dishImagesTable)
+            .where(eq(dishImagesTable.dishId, dishId));
 
-    //Rajoute /uploads devant le filepath des images
-    const dishImages = dishImagesRaw.map(img => ({
-    ...img,
-    filePath: img.filePath.startsWith("/") ? img.filePath : "/uploads/" + img.filePath
-    }));
-    
+        //Rajoute /uploads devant le filepath des images
+        const dishImages = dishImagesRaw.map(img => ({
+            ...img,
+            filePath: img.filePath.startsWith("/") ? img.filePath : "/uploads/" + img.filePath
+        }));
 
         const allergenes = await db.select()
             .from(dishAllergensTable)
@@ -134,11 +132,10 @@ router.get("/:id", async (req, res, next) => {
             .where(eq(dishAllergensTable.dishId, dishId));
 
         const dishCategory = await db.select()
-            .from(dishCategoriesTable)
-            .innerJoin(categoriesTable, eq(dishCategoriesTable.categoryId, categoriesTable.id))
-            .where(eq(dishCategoriesTable.dishId, dishId));
+            .from(categoriesTable)
+            .where(eq(categoriesTable.id, dish.categoryId));
 
-        const category = dishCategory.length > 0 ? dishCategory[0].categories : null;
+        const category = dishCategory[0];
 
         res.render("dishes/dishDetail", {
             dishId: dishId,
@@ -177,9 +174,7 @@ router.post("/:id/images/upload", upload.single("image"), async (req, res, next)
             filePath: filePath
         });
 
-        res.render("dishes/dishDetail", {
-            dishId: dishId
-        });
+        res.redirect(`/dishes/${dishId}`)
     }
     catch (err) {
         next(err);
@@ -248,17 +243,11 @@ router.get("/edit/:id", async (req, res, next) => {
 
         const allCategories = await db.select().from(categoriesTable);
 
-        const dishCategory = await db.select()
-            .from(dishCategoriesTable)
-            .where(eq(dishCategoriesTable.dishId, id));
-
-        const currentCategoryId = dishCategory.length > 0 ? dishCategory[0].categoryId : null;
-
         const categoriesAvecSelection = allCategories.map(function (c) {
             return {
                 id: c.id,
                 name: c.name,
-                selected: c.id === currentCategoryId
+                selected: c.id === id
             };
         });
 
@@ -294,7 +283,8 @@ router.post("/edit/:id", async (req, res, next) => {
             name: name,
             description: description,
             priceCents: price,
-            showcased: showcased === "true"
+            showcased: showcased === "true",
+            categoryId: categoryId
         }).where(eq(dishesTable.id, id));
 
         await db.delete(dishAllergensTable).where(eq(dishAllergensTable.dishId, id));
@@ -308,15 +298,6 @@ router.post("/edit/:id", async (req, res, next) => {
                     allergenId: Number(allergenId)
                 });
             }
-        }
-
-        await db.delete(dishCategoriesTable).where(eq(dishCategoriesTable.dishId, id));
-
-        if (categoryId) {
-            await db.insert(dishCategoriesTable).values({
-                dishId: id,
-                categoryId: Number(categoryId)
-            });
         }
 
         res.redirect("/dishes");

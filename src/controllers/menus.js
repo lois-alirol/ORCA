@@ -19,7 +19,7 @@ router.get("/", async (req, res, next) => {
 
 router.get("/add", async (req, res, next) => {
     try {
-        const dishes = await db.select().from(dishesTable);
+        const dishes = await db.select().from(dishesTable).orderBy(asc(dishesTable.name));
 
         res.render("menus/menuAdd", {
             dishes,
@@ -141,7 +141,8 @@ router.get("/edit/:id", async (req, res, next) => {
         }
 
         const allDishes = await db.select()
-            .from(dishesTable);
+            .from(dishesTable)
+            .orderBy(asc(dishesTable.name))
 
         const selectDishes = await db.select()
             .from(menuDishesTable)

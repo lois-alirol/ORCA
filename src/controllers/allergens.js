@@ -6,7 +6,7 @@ const { eq , asc } = require("drizzle-orm");
 
 router.get("/",async (req, res) => {
 
-    const allergens = await db.select().from(allergensTable);
+    const allergens = await db.select().from(allergensTable).orderBy(asc(allergensTable.name));
     res.render("allergens/allergens", {
         allergens,
     });

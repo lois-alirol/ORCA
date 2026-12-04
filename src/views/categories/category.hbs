@@ -4,7 +4,7 @@
 
 <ul>
     {{#each dishes}}
-        <li>{{this.name}}</li>
+        <a href="/dishes/{{id}}">{{name}}</a>
     {{else}}
         <p>Aucun plat dans cette catégorie pour le moment.</p>
     {{/each}}

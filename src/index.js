@@ -13,7 +13,7 @@ const isAuthenticated = require("./middlewares/auth");
 const error = require("./middlewares/error")
 
 const {dishesTable, menusTable} = require("../db/schema");
-const {eq} = require("drizzle-orm");
+const {eq, asc} = require("drizzle-orm");
 const SQLiteStore = require('connect-sqlite3')(session);
 
 app.set("view engine", "hbs");
@@ -44,10 +44,12 @@ app.get("/", isAuthenticated, async (req, res) => {
     const dishes = await db.select()
         .from(dishesTable)
         .where(eq(dishesTable.showcased, true))
+        .orderBy(asc(dishesTable.name))
 
     const menus = await db.select()
         .from(menusTable)
         .where(eq(menusTable.showcased, true))
+        .orderBy(asc(menusTable.name))
 
     res.render("index", {
         dishes: dishes,

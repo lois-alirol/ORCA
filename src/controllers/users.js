@@ -2,14 +2,14 @@ const express = require("express");
 const {usersTable} = require("../../db/schema");
 const db = require("../../db");
 const hashPassword = require("../util/password");
-const {eq} = require("drizzle-orm");
+const {eq, asc} = require("drizzle-orm");
 const router = express.Router();
 
 const roles = ["admin", "user"]
 
 router.get("/", async (req, res, next) => {
     try {
-        const users = await db.select().from(usersTable);
+        const users = await db.select().from(usersTable).orderBy(asc(usersTable.name));
         res.render("users/list", {
             "users": users
         });
