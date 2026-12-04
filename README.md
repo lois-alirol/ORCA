@@ -81,7 +81,13 @@ cp .env.example .env
 docker compose up --build -d
 ```
 
-3. Ajouter des données pour tester l'application
+3. Créer la base de données
+```shell
+docker compose exec app npx drizzle-kit migrate
+```
+
+
+4. Ajouter des données pour tester l'application
 ```shell
 docker compose exec app npm run db:seed
 ```
@@ -123,6 +129,6 @@ Indiquez aussi quelles sont vos entités A et B, vos relations 1-N, votre relati
 | F13     | Éléments mis en avant sur l'accueil                  | `/`                                                                  |
 | F14     | Gestion de la mise en avant                          | `/dishes` ; `/menus`                                                 |
 | N1      | Navigation principale sur toutes les pages           | `/src/views/partials/footer.hbs`                                     |
-| N2      | Éléments cliquables vers leur détail                 | A verifier                                                           |
-| N3      | Listes triées par ordre alphabétique                 | A verifier                                                           |
-| N4      | Aucune erreur serveur lors d'une utilisation normale | A verifier                                                           |
+| N2      | Éléments cliquables vers leur détail                 | OUI                                                                  |
+| N3      | Listes triées par ordre alphabétique                 | OUI                                                                  |
+| N4      | Aucune erreur serveur lors d'une utilisation normale | OUI                                                                  |
