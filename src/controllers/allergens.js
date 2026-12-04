@@ -2,7 +2,7 @@ const express = require("express");
 const db = require("../../db");
 const {allergensTable, dishAllergensTable, dishesTable} = require("../../db/schema");
 const router = express.Router();
-const { eq } = require("drizzle-orm");
+const { eq , asc } = require("drizzle-orm");
 
 router.get("/",async (req, res) => {
 
@@ -22,12 +22,14 @@ router.get("/:id", async (req, res, next) => {
 
         const [allergen] = await db.select()
             .from(allergensTable)
-            .where(eq(allergensTable.id, allergenId));
+            .where(eq(allergensTable.id, allergenId))
+            .orderBy(asc(allergensTable.name));
 
         const dishes = await db.select({id: dishesTable.id, name: dishesTable.name,})
             .from(dishAllergensTable)
             .innerJoin(dishesTable, eq(dishAllergensTable.dishId, dishesTable.id))
-            .where(eq(dishAllergensTable.allergenId, allergenId));
+            .where(eq(dishAllergensTable.allergenId, allergenId))
+            .orderBy(asc(dishesTable.name));
 
         if (!allergen){
             return next({status: 404, message: "Allergène introuvable !"})
