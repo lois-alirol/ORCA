@@ -89,10 +89,15 @@ router.get("/:id", async (req, res) => {
         .from(dishesTable)
         .where(eq(dishesTable.id, dishId))
 
-    const dishImages = await db.select()
-        .from(dishImagesTable)
-        .where(eq(dishImagesTable.dishId, dishId))
+    const dishImagesRaw = await db.select()
+    .from(dishImagesTable)
+    .where(eq(dishImagesTable.dishId, dishId));
 
+    //Rajoute /uploads devant le filepath des images
+    const dishImages = dishImagesRaw.map(img => ({
+    ...img,
+    filePath: img.filePath.startsWith("/") ? img.filePath : "/uploads/" + img.filePath
+    }));
     const dish = dishData[0];
 
     const allergenes = await db.select()
