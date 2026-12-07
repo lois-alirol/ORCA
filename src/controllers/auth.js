@@ -83,18 +83,12 @@ router.post('/sign-in', passport.authenticate('local', {
 }));
 
 // définit les informations de l'utilisateur à enregistrer dans la session
-passport.serializeUser(function(user, cb) {
-    process.nextTick(function() {
-        // On enregistre uniquement l'id et le username de l'utilisateur
-        cb(null, { id: user.id, username: user.username });
-    });
+passport.serializeUser((user, cb) => {
+    cb(null, { id: user.id, username: user.username });
 });
 
-// Récupère les informations de l'utilisateur depuis la session
-passport.deserializeUser(function(user, cb) {
-    process.nextTick(function() {
-        return cb(null, user);
-    });
+passport.deserializeUser((user, cb) => {
+    cb(null, user);
 });
 
 module.exports = router;
